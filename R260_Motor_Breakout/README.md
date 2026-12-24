@@ -1,76 +1,75 @@
-# R260 Motor Breakout PCB — High-Current Engineering Revision (`R260_Motor_Breakout`)
-
-> [!WARNING]
-> **Status: Manufacturing-Review-Ready Prototype Package (HOLD Fabrication Pending Mechanical & Electrical Verification)**
-> This repository is an **independent learning & engineering reconstruction** of an R260 DC motor breakout PCB (`25.0 × 30.0 mm` portrait, square corners, `1.6 mm` provisional thickness, green solder mask, `2 oz / 70 µm` outer copper target), upgraded for high-current transient protection (`7 A` short-duration peak design target).
->
-> **Do NOT release to fabrication yet:** while schematic ERC (`0` violations) and PCB DRC (`0` violations, `0` unrouted items, `0` schematic parity issues) pass, the fitted motor's stall current, winding inductance, drive topology, bottom-side underside clearance, header pitch (`9.0 mm` provisional vs. `10.16 mm`), and `M1` slot dimensions remain unverified on the physical hardware.
-
----
-
-## 1. Electrical Design Envelope & Operating-Mode Restriction
-
-- **Supply / Motor Rating:** `3–6 V DC` R260 brushed DC motor.
-- **Design Current Target:** **`7 A` short-duration peak** (based on comparable R260 brushed motors; **not** measured on this specific sample and **not** rated for continuous `7 A` operation without thermal characterization).
-- **Copper Weight:** **`2 oz` (`70 µm`)** outer copper specified in the KiCad board stackup (`F.Cu` & `B.Cu`, total nominal thickness `1.60 mm`).
-- **Copper Architecture:** Single-copper-layer functional routing (`F.Cu` zones only; **all 14 redundant `0.8 mm` tracks removed**; `B.Cu` retains zero tracks, zero zones, and zero vias inside a standard 2-layer KiCad PCB stack).
+# R260 Motor Breakout — STEM Kit Edition (Rev B)
 
 > [!CAUTION]
-> **CRITICAL ASSEMBLY WARNING — Diode Operating-Mode Restriction (`D1`)**
-> `D1` (`Vishay VS-10WQ045FNHM3`, `10 A`, `45 V` Schottky rectifier) is wired **reverse-biased directly across `PS+` (`Pins 2, 4` Cathode) and `PS−` (`Pins 1, 3` Anode)**.
-> - **Configuration A — Fixed-Polarity Unidirectional Drive (`Populate D1`):** Install `VS-10WQ045FNHM3` for low-side PWM or unidirectional switching freewheel suppression. **Never reverse supply polarity.**
-> - **Configuration B — Bidirectional / H-Bridge Drive (`D1 = DNP`):** Do **NOT** populate `D1`. Reversing motor polarity across `PS+`/`PS−` would forward-bias `D1` and short-circuit the H-bridge driver! Retain `C1` (`100 nF`) only and rely on the H-bridge's internal body-diode / synchronous clamp paths.
+> **READ BEFORE CONNECTING POWER (`MOTOR POWER: DIRECT WIRED INPUT — NOT THROUGH BREADBOARD`)**
+> 1. Connect your **regulated 5 V supply (`3–6 V DC` range)** ONLY through **`J5` (`PS+` / `PS−`)**, using the keyed **Phoenix Contact `MSTB 2,5/2-ST-5,08` screw-terminal plug**.
+> 2. **NEVER route motor power through a solderless breadboard** (a standard breadboard such as BusBoard BB830 is rated for only `~2 A`, while an R260 motor startup/stall spike is designed for a **`7 A` peak target**).
+> 3. **NEVER drive the motor directly from a microcontroller GPIO pin.** Use an appropriately rated external switch or unidirectional MOSFET/relay driver.
+> 4. **Fixed-polarity ONLY (`D1` populated):** Do **not** reverse `PS+`/`PS−`, do **not** exceed `6 V`, do **not** mechanically stall the motor, and do **not** drive from a reversing H-bridge when `D1` is installed.
 
 ---
 
-## 2. Upgraded Components & Datasheets
+## 1. What This Board Does
 
-| Ref | Function | Upgraded Part / MPN | Package / KiCad Footprint | Key Electrical & Pin Mapping | Source / Datasheet |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`D1`** | Freewheel Schottky Diode (`Config A` only; `DNP` in `Config B`) | **Vishay `VS-10WQ045FNHM3`** | DPAK (`TO-252AA`), `R260_Motor_Breakout:DPAK_TO-252AA_Vishay_95519` | `10 A` $I_{F(AV)}$, `45 V` $V_{RRM}$, $V_F \le 0.53\text{ V}$ @ `10 A, 125 °C`; `Pins 1,3 (A) → /PS-`, `Pins 2,4 (K/Tab) → /PS+` | [94737 Datasheet](https://www.vishay.com/docs/94737/vs10wq045f.pdf) · [95519 Land Pattern](https://www.vishay.com/docs/95519/95519.pdf) |
-| **`C1`** | Supply HF Decoupling (`Config A & B`) | **KEMET `C0805C104K5RACTU`** | `0805` (`2012 Metric`), `Capacitor_SMD:C_0805_2012Metric` | `100 nF ±10%`, `50 VDC`, `X7R`; `Pin 1 → /PS+`, `Pin 2 → /PS-` | [C0805C104K5RACTU](https://connect.kemet.com:7667/gateway/IntelliData-ComponentDocumentation/1.0/download/datasheet/C0805C104K5RACTU.pdf) |
-| **`M1`** | Brushed DC Motor (`+`/`−` + `8 mm` boss) | R260 DC Motor (MPN unconfirmed) | `R260_Motor_Breakout:Motor_R260_THT_Provisional` | `Pin 1 (+) → /PS+`, `Pin 2 (−) → /PS-`, `8.0 mm` central NPTH hole | Physical measurements & sketches |
-| **`J1` / `J2`** | Supply Header Pins | `1×1` `2.54 mm` Vertical Header | `Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical` | `J1 → /PS+`, `J2 → /PS-` (`9.0 mm` provisional spacing) | Physical measurements |
-| **`J3` / `J4`** | Mechanical Support Pins | `1×1` `2.54 mm` Vertical Header | `Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical` | Electrically isolated (`NC` flags in schematic) | Physical measurements |
+The **R260 Motor Breakout (Rev B — STEM Kit Edition, `25.0 × 45.0 mm`, `2 oz` copper)** adapts an **R260 brushed DC motor (`3–6 V DC`, `5 V` nominal)** for safe classroom prototyping and breadboard experiments:
 
----
-
-## 3. Component Placement (`25 × 30 mm` Portrait, Origin = Top-Left)
-
-| Ref | Value | `(X, Y, Rot)` (mm) | Notes |
-| :--- | :--- | :--- | :--- |
-| `J1` | `PS+` | `(8.00, 2.30, 0°)` | Top-left supply header |
-| `J2` | `PS-` | `(17.00, 2.30, 0°)` | Top-right supply header (`9.0 mm` pitch) |
-| `C1` | `100nF` | `(12.50, 7.80, 0°)` | `0805` X7R `50 V` across `/PS+` & `/PS-` |
-| `M1` | `R260` | `(12.50, 15.00, 0°)` | `8.0 mm` NPTH center, `6.0 mm` THT pads at `X = 3.50 / 21.50` (`18.0 mm` pitch) |
-| `D1` | `VS-10WQ045FNHM3` | `(9.75, 22.78, 180°)` | Vishay `95519` DPAK; thermal tab `(8.49, 22.78)` fused into `/PS+`; anode pads `(14.75, 20.49 & 25.07)` fused into `/PS-` |
-| `J3` | `NC_SUPPORT_1` | `(8.00, 28.20, 0°)` | Shifted `+0.50 mm` down from provisional `27.70 mm` to clear full `D1` DPAK courtyard |
-| `J4` | `NC_SUPPORT_2` | `(17.00, 28.20, 0°)` | Preserves `9.0 mm` pitch to `J3` & `0.95 mm` pad-to-edge margin |
+- Holds the R260 motor securely through its **`8.0 mm` central boss opening** and two heavy **`6.0 mm` soldered motor terminal pads (`+` / `−`)**.
+- Feeds high startup/running motor current safely over broad **`2 oz` (`70 µm`) copper pours** from the keyed **direct wired terminal block `J5` (`12 A` IEC / `15 A` UL)** — keeping high currents **completely off the breadboard**.
+- Protects your power switch or MOSFET with **`D1` (`Vishay VS-10WQ045FNHM3`, `10 A / 45 V` DPAK Schottky flyback diode)** wired reverse-biased across the motor rails.
+- Suppresses brush electrical noise right at the supply input with **`C1` (`KEMET C0805C104K5RACTU`, `100 nF`, `50 V`, `X7R`)**.
+- Provides `2.54 mm` breadboard-grid bottom pins (**`J1`/`J2` `S+`/`S−` voltage sense taps** + **`J3`/`J4` `NC` mechanical support legs**) aligned on `10.16 mm` (`4 × 0.1"`) × `27.94 mm` (`11 × 0.1"`) centers for mounting and multimeter/oscilloscope monitoring.
 
 ---
 
-## 4. Copper Geometry, Thermal Summary & Verification
+## 2. Electrical Limits & Operating Rules (Students & Instructors)
 
-See [HIGH_CURRENT_DESIGN_AND_VERIFICATION_REPORT.md](./HIGH_CURRENT_DESIGN_AND_VERIFICATION_REPORT.md) for complete math, derivations, and physical clearance checks.
+| Parameter / Rule | Specification | Why It Matters |
+| :--- | :--- | :--- |
+| **Nominal / Range Voltage** | **`5 V` regulated DC (`3–6 V` max)** | Above `6 V` risks motor overheating and excessive startup surge. |
+| **Peak Current Design Target** | **`7 A` short-duration peak** | Conservative target from comparable R260 motors (**unmeasured on your sample; NOT rated for `7 A` continuous**). |
+| **Polarity & Flyback (`D1`)** | **Fixed-polarity ONLY (`Cathode → PS+`, `Anode → PS−`)** | `D1` is a **flyback clamp**, *not* reverse-battery protection. Reversing `PS+`/`PS−` forward-biases `D1` and shorts the supply! |
+| **H-Bridge Incompatibility** | **Remove `D1` (`DNP`) for H-bridge use** | Reversing motor voltage with `D1` installed shorts the H-bridge outputs. Order **Configuration B (`D1 = DNP`)** for bidirectional drivers. |
+| **High-Frequency PWM** | **Avoid repetitive HF switching unvalidated** | Continuous freewheeling heats `D1` on this `4.50 cm²` single-sided pad; validate thermal margin before sustained HF PWM. |
+| **Motor Stalling** | **NEVER stall or lock rotor** | Locked-rotor stall draws maximum current continuously and can overheat motor, wires, and diode. |
+| **Breadboard Pins (`J1`–`J4`)** | **`S+`/`S−` monitor only; `J3`/`J4` `NC`** | Ordinary `2.54 mm` breadboard spring contacts overheat or melt at high motor currents (`> 2 A`). |
 
-- **Copper Pour Performance (`5.8 mm` min-neck baseline, `30 mm` path @ `20 °C`):**
-  - `1 oz (35 µm)` reference: $A = 0.203\text{ mm}^2 \implies R = 2.55\text{ m}\Omega$, $\Delta V_{7\text{A}} = 17.8\text{ mV}$, $P_{7\text{A}} = 0.125\text{ W}$.
-  - **`2 oz (70 µm)` selected:** $A = 0.406\text{ mm}^2 \implies R = 1.27\text{ m}\Omega$, $\Delta V_{7\text{A}} = 8.92\text{ mV}$, $P_{7\text{A}} = 0.0624\text{ W}$ per rail (`2.55 mΩ` / `17.8 mV` / `0.125 W` round-trip).
-  - Filled `F.Cu` zone areas: **`~2.71 cm²`** on `/PS+` and **`~2.71 cm²`** on `/PS−`, with continuous `0.50 mm` center isolation gap and `3.0 mm` corner chamfers.
-- **Validation Status:**
-  - Schematic ERC (`run_erc`): **`0` errors, `0` warnings, `0` info**
-  - PCB DRC (`run_drc` + `kicad-cli pcb drc --refill-zones --schematic-parity`): **`0` violations, `0` unconnected items, `0` schematic parity issues**
-  - Courtyard overlap check (`check_courtyard_overlaps`): **`0` overlaps, `0` boundary violations**
+---
 
-### Generated Visual & Review Exports
+## 3. How to Wire Power Safely (`J5` Keyed Screw Plug)
 
-- **Schematic & PCB Views:**
-  - [R260_Motor_Breakout_F.Cu_combined_top_2d_view.png](./R260_Motor_Breakout_F.Cu_combined_top_2d_view.png)
-  - [R260_Motor_Breakout_F.Cu_only_2d_view.png](./R260_Motor_Breakout_F.Cu_only_2d_view.png)
-  - [R260_Motor_Breakout_F.Mask_F.SilkS_2d_view.png](./R260_Motor_Breakout_F.Mask_F.SilkS_2d_view.png)
-  - [R260_Motor_Breakout_F.Cu_top_3d_view.png](./R260_Motor_Breakout_F.Cu_top_3d_view.png)
-  - [R260_Motor_Breakout_F.Cu_bottom_3d_view.png](./R260_Motor_Breakout_F.Cu_bottom_3d_view.png)
-- **Production Review Preview (HOLD — Not Released for Manufacturing):**
-  - [Production_Preview/Gerbers](./Production_Preview/Gerbers) (`F.Cu`, `B.Cu`, `F.Paste`, `F.Silkscreen`, `B.Silkscreen`, `F.Mask`, `B.Mask`, `Edge.Cuts`, `F.Fab`, `.gbrjob` declaring `0.07 mm / 2 oz` copper)
-  - [Production_Preview/Drill](./Production_Preview/Drill) (Separate `PTH.drl` & `NPTH.drl` + `.svg` drill maps)
-  - [Production_Preview/R260_Motor_Breakout_Gerber_Drill_Preview.png](./Production_Preview/R260_Motor_Breakout_Gerber_Drill_Preview.png) · [Production_Preview/R260_Motor_Breakout_Schematic_Preview.png](./Production_Preview/R260_Motor_Breakout_Schematic_Preview.png) · [Production_Preview/R260_Motor_Breakout_F.Paste_preview.png](./Production_Preview/R260_Motor_Breakout_F.Paste_preview.png)
+1. Strip `~7 mm` of insulation from **`20–16 AWG` (`0.5–1.5 mm²`, supports `24–12 AWG`)** stranded copper battery/supply leads (`Red = +5 V`, `Black = 0 V / GND`).
+2. Loosen the screws on the **Phoenix Contact `1757019` (`MSTB 2,5/ 2-ST-5,08`)** plug, insert the wire matching the PCB silkscreen labels **`PS+` (left, Pin 1)** and **`PS−` (right, Pin 2)**, and tighten snugly with no stray copper whiskers.
+3. Plug the keyed connector straight down into **`J5` (`1755736` `MSTBVA 2,5/ 2-G-5,08`)**. Because the header is shrouded and keyed, it **only fits one way** once wired correctly.
+4. Put an appropriately rated switch, relay, or low-side N-MOSFET (rated `> 10 A` pulsed, low $R_{DS(\text{on})}$) in series with the battery/supply feed — **do NOT power from a microcontroller pin**.
+
+---
+
+## 4. How `D1` and `C1` Protect Your Circuit
+
+- **`D1` (`VS-10WQ045FNHM3`, `10 A / 45 V` Schottky DPAK):** When an external switch or MOSFET turns **OFF**, the spinning motor's magnetic field tries to keep current flowing (`inductive kick`), causing a dangerous negative voltage spike. `D1` gives that inductive current a safe `~0.41–0.53 V` recirculation loop back through the motor (`Pins 1, 3 Anode → PS−`; `Pins 2, 4 Cathode Tab → PS+`), protecting your switch/Arduino circuit.
+- **`C1` (`100 nF`, `50 V`, `X7R`, `0805`):** Soldered `6 mm` from `J5` across `PS+` and `PS−`, shunting high-frequency motor commutator brush sparks (`EMI`) cleanly before they radiate along your battery leads.
+
+---
+
+## 5. Student Inspection & Bring-Up Checklist
+
+1. **Visual Polarity Check:** Confirm `D1` metallic tab faces **left (`PS+`)** toward the `8.0 mm` hole edge and two leads face **right (`PS−`)**. Confirm `C1` is intact cleanly across the middle gap.
+2. **Continuity Test (`DMM Diode Mode`, NO Battery Connected):**
+   - Measure `PS+` to `PS−`: red probe on `PS−`, black on `PS+` reads `~0.15–0.30 V` (Schottky forward drop, *with motor disconnected* — with motor connected, parallel winding DC resistance is very low). Reverse probes read higher blocking impedance (`motor disconnected`) and verify **no solder short** across the `0.50 mm` central gap or `J3`/`J4` `NC` pins.
+3. **Motor Polarity Test:** Confirm motor terminal `+` goes to the left `6.0 mm` pad (`/PS+`) and `−` to the right `6.0 mm` pad (`/PS−`).
+4. **Breadboard Mounting:** Insert bottom headers (`J1`–`J4`) into unused breadboard rows (`10.16 mm × 27.94 mm` spacing). Leave `J3` and `J4` isolated; optionally attach a multimeter or `100 kΩ` ADC divider to `S+`/`S−` (`J1`/`J2`) for voltage sensing only.
+
+---
+
+## 6. Repository Contents & Design Package
+
+| Folder / File | Purpose |
+| :--- | :--- |
+| [R260_Motor_Breakout.kicad_pro](./R260_Motor_Breakout.kicad_pro) · [.kicad_sch](./R260_Motor_Breakout.kicad_sch) · [.kicad_pcb](./R260_Motor_Breakout.kicad_pcb) | **Active Rev B STEM Kit Edition (`25.0 × 45.0 mm`, `2 oz` copper)** |
+| [BOM.csv](./BOM.csv) | Dual-variant BOM (**Config A Default** & **Config B `D1 DNP`**) with verified MPNs & datasheets |
+| [FINAL_COMPLETION_AND_RELEASE_STATUS.md](./FINAL_COMPLETION_AND_RELEASE_STATUS.md) | Formal completion criteria & manufacturing hold notice |
+| [docs/](./docs) | [Design Decisions](./docs/DESIGN_DECISIONS.md) · [Copper, Thermal & Verification Report](./docs/HIGH_CURRENT_DESIGN_AND_VERIFICATION_REPORT.md) · [Cleanup Report](./docs/REPOSITORY_CLEANUP_REPORT.md) · Historical Rev A Audits |
+| [reference/](./reference) | Original donor PCB photographs ([Physical_Images](./reference/Physical_Images)) & sketches ([Drawing_Sketch](./reference/Drawing_Sketch)) |
+| [renders/](./renders) | Verified [2D layer views](./renders/final_2D) and [3D PCB renders](./renders/final_3D) |
+| [fabrication/](./fabrication) | Unreleased review-only [Gerbers](./fabrication/Gerbers), [Drill](./fabrication/Drill), and [Previews](./fabrication/Preview) (`HOLD` pending hardware test) |
+| [archive/RevA_Original/](./archive/RevA_Original) | Preserved original `25.0 × 30.0 mm` reverse-engineered Rev A project |
