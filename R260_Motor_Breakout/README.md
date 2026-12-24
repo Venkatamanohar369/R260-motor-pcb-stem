@@ -1,5 +1,9 @@
 # R260 Motor Breakout — STEM Kit Edition (Rev B)
 
+> [!IMPORTANT]
+> **Release Status:** **ENGINEERING REVIEW COMPLETE — FABRICATION RELEASE PENDING HARDWARE VALIDATION**
+> All CAD, schematic, PCB layout, copper/thermal calculations, Gerber/drill outputs, and repository checks are complete (`0` ERC/DRC errors). **Physical prototype hardware testing and motor measurements have NOT been performed yet** — do not manufacture without prototype validation.
+
 > [!CAUTION]
 > **READ BEFORE CONNECTING POWER (`MOTOR POWER: DIRECT WIRED INPUT — NOT THROUGH BREADBOARD`)**
 > 1. Connect your **regulated 5 V supply (`3–6 V DC` range)** ONLY through **`J5` (`PS+` / `PS−`)**, using the keyed **Phoenix Contact `MSTB 2,5/2-ST-5,08` screw-terminal plug**.

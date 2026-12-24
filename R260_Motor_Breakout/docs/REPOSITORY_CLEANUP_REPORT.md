@@ -16,9 +16,9 @@
 
 ### A. Files Preserved & Archived (`archive/RevA_Original/`)
 Moved/snapshotted the intact pre-Rev B (`25.0 × 30.0 mm`) high-current KiCad project before expanding for Rev B:
-- `archive/RevA_Original/R260_Motor_Breakout.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `.kicad_sym`, `sym-lib-table`, `fp-lib-table`, `BOM.csv`, `README.md`
-- `archive/RevA_Original/R260_Motor_Breakout.pretty/` (`DPAK_TO-252AA_Vishay_95519.kicad_mod`, `Motor_R260_THT_Provisional.kicad_mod`)
-- `archive/RevA_Original/R260_Motor_Breakout_F.Cu_*` (`5` Rev A renders)
+- `archive/RevA_Original/R260_Motor_Breakout.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `fp-lib-table`, `BOM.csv`, `README.md`
+- `archive/RevA_Original/R260_Motor_Breakout.pretty/` (`Motor_R260_THT_Provisional.kicad_mod`)
+- `archive/RevA_Original/R260_Motor_Breakout_F.Cu_*` (`5` Rev A renders; removed duplicate `2d_view.png`, `3d_view.png`, and local `.kicad_prl` during final audit)
 
 ### B. Source Reference Assets Relocated (`reference/`)
 Relocated from previously pushed `Physical Images/` *(note: moving `Physical Images/` to `reference/` replaces those old paths in git at next commit; no original photograph or sketch was deleted)*:

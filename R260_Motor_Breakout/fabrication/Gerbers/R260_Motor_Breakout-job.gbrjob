@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-25T00:06:11+05:30"
+    "CreationDate": "2026-12-25T00:14:53+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -53,11 +53,6 @@
       "FilePolarity": "Positive"
     },
     {
-      "Path": "R260_Motor_Breakout-B_Silkscreen.gbo",
-      "FileFunction": "Legend,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
       "Path": "R260_Motor_Breakout-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
@@ -70,11 +65,6 @@
     {
       "Path": "R260_Motor_Breakout-Edge_Cuts.gm1",
       "FileFunction": "Profile",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "R260_Motor_Breakout-F_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Top",
       "FilePolarity": "Positive"
     }
   ],

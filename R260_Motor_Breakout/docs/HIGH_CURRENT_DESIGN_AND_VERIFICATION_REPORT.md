@@ -2,7 +2,7 @@
 
 **Project Directory:** `D:\Github Projects\diy-stem-kit-pcbs\R260_Motor_Breakout`  
 **Active Revision:** **Rev B STEM Kit Edition (`25.0 × 45.0 mm`, `2 oz` copper, `1.60 mm` FR4)**  
-**Manufacturing Release Status:** **HOLD — CAD Complete; Hardware Characterization Required Before Fabrication**
+**Manufacturing Release Status:** **ENGINEERING REVIEW COMPLETE — FABRICATION RELEASE PENDING HARDWARE VALIDATION**
 
 ---
 
@@ -13,7 +13,7 @@
 | **Rev B Board & Copper** | `25.0 × 45.0 mm` square-corner portrait PCB, `1.60 mm` stackup (`2 × 0.07 mm / 2 oz` copper + `1.44 mm` FR4 + `2 × 0.01 mm` mask), `3.0 mm` copper corner chamfers, `0.50 mm` midline isolation | **Confirmed CAD Spec** |
 | **Connector (`J5`) & `D1` / `C1`** | `Phoenix Contact 1755736` (`MSTBVA 2,5/2-G-5,08`, `12 A IEC / 15 A UL`, `1.40 mm` drills); `Vishay VS-10WQ045FNHM3` (`95519` land pattern); `KEMET C0805C104K5RACTU` (`0805`) | **Verified Datasheets & KiCad Footprints** |
 | **Donor Motor Geometry (`M1`)** | `8.0 mm` central NPTH cutout, `6.0 mm` circular pads at `18.0 mm` pitch (`X = 3.50 / 21.50 mm`, `Y = 28.80 mm`), `2.0 mm` radial pad-to-cutout gap | **User-Confirmed Donor Geometry** |
-| **Provisional / Unmeasured** | `M1` oval slot (`1.0 × 2.4 mm`), R260 stall current vs. `7 A` design target, armature inductance $L$, `D1` DPAK height (`2.39 mm` max) clearance under assembled motor housing, donor `B.Cu` underside | **UNMEASURED / Provisional** |
+| **Provisional / Unmeasured** | `M1` oval slot (`1.0 × 2.4 mm`), R260 stall current vs. **`7 A` peak design assumption (unmeasured)**, armature inductance $L$, `D1` DPAK height (`2.39 mm` max) clearance under assembled motor housing, donor `B.Cu` underside | **UNMEASURED / Design Assumption** |
 
 ---
 
