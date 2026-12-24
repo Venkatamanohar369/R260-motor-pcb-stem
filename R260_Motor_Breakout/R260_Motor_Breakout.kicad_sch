@@ -870,6 +870,187 @@
 				)
 			)
 		)
+		(symbol "Connector:Conn_01x02_Pin"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02_Pin"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_Pin_1_1"
+				(rectangle
+					(start 0.8636 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy 0.8636 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 0.8636 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
@@ -892,7 +1073,7 @@
 				)
 			)
 		)
-		(property "Value" "PS+"
+		(property "Value" "SENSE+"
 			(at 74.93 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -935,6 +1116,15 @@
 				)
 			)
 		)
+		(property "Prototyping_Role" "Low-current voltage monitor / sense tap ONLY (do NOT route motor current through breadboard)"
+			(at 74.93 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4749156a-012f-4fb0-8c21-26ac1aec945b")
 		)
@@ -968,7 +1158,7 @@
 				)
 			)
 		)
-		(property "Value" "PS-"
+		(property "Value" "SENSE-"
 			(at 74.93 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1009,6 +1199,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Prototyping_Role" "Low-current voltage monitor / sense tap ONLY (do NOT route motor current through breadboard)"
+			(at 74.93 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -1384,13 +1583,23 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 80.01) (xy 115.57 80.01)
+			(xy 80.01 80.01) (xy 96.52 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "378a956c-eb15-411d-912e-2b97ce79ab57")
+		(uuid "ae754628-14ed-4429-b701-15d0880d570c")
+	)
+	(wire
+		(pts
+			(xy 96.52 80.01) (xy 115.57 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcd82fea-5bfb-46a6-af91-0cb91d069f4f")
 	)
 	(wire
 		(pts
@@ -1460,13 +1669,23 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 129.54) (xy 115.57 129.54)
+			(xy 80.01 129.54) (xy 101.6 129.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6f98def9-d108-49bd-80fb-29dee121a045")
+		(uuid "9c3e7587-8ac7-42a2-b082-b413b5063e87")
+	)
+	(wire
+		(pts
+			(xy 101.6 129.54) (xy 115.57 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "249855b6-b8bb-401e-9930-675995808e65")
 	)
 	(wire
 		(pts
@@ -1562,9 +1781,21 @@
 		(at 80.01 170.18)
 		(uuid "e6353121-e799-45da-99d9-c96d670f2fb2")
 	)
-	(text "R260 Motor Breakout (25 x 30 mm) - High-Current Engineering Revision"
+	(junction
+		(at 96.52 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3d95a638-2065-4e3f-9d16-b62c8f7d8b01")
+	)
+	(junction
+		(at 101.6 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7f42a638-2065-4e3f-9d16-b62c8f7d8b02")
+	)
+	(text "R260 Motor Breakout (25 x 45 mm) - Rev B STEM Kit Edition"
 		(exclude_from_sim no)
-		(at 70 48 0)
+		(at 55 44 0)
 		(effects
 			(font
 				(size 2 2)
@@ -1573,9 +1804,9 @@
 		)
 		(uuid "80a95947-632b-4a12-ba07-9b7e700783ee")
 	)
-	(text "Design Envelope: 3-6 V DC R260 brushed DC motor, 7 A short-duration peak target (unmeasured on this unit; 2 oz / 70 um F.Cu).\nD1: Vishay VS-10WQ045FNHM3 (10A, 45V Schottky, DPAK TO-252AA; Pins 1,3=A -> PS-, Pins 2,4=K -> PS+).\nC1: KEMET C0805C104K5RACTU (100nF, 50V, X7R, 0805). J3 & J4: Mechanical NC pins.\nASSEMBLY WARNING: Config A (Fixed-Polarity Unidirectional) = Populate D1. Config B (Bidirectional / H-Bridge) = D1 DNP!"
+	(text "STEM Kit Envelope: Regulated 5 V DC nominal (3-6 V range), 7 A short-duration peak target (UNMEASURED; not continuous; 2 oz / 70 um F.Cu).\nJ5 Direct Power Input: Phoenix Contact 1755736 MSTBVA 2,5/2-G-5,08 (12A IEC / 15A UL, mating plug 1757019, 24-12 AWG). Pin 1=PS+, Pin 2=PS-.\nMOTOR POWER: DIRECT WIRED INPUT - NOT THROUGH BREADBOARD (J1/J2 are low-current SENSE+/SENSE- taps only; J3/J4 are isolated NC support pins).\nD1: Vishay VS-10WQ045FNHM3 (10A, 45V Schottky DPAK; Pins 1,3=A -> PS-, Pins 2,4=K -> PS+). C1: KEMET C0805C104K5RACTU (100nF, 50V, X7R).\nSAFETY WARNINGS: Do NOT drive from MCU GPIO. Do NOT stall motor. Default Config A (Fixed-Polarity) = Populate D1. Config B (H-Bridge) = D1 DNP!"
 		(exclude_from_sim no)
-		(at 70 67 0)
+		(at 55 69 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1779,6 +2010,189 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a8548539-6baa-4e9b-8e94-69d9a471745d")
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x02_Pin")
+		(at 60.96 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b5468832-532e-4b47-94aa-7006d292b9fa")
+		(property "Reference" "J5"
+			(at 52 105.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Value" "MSTBVA_2.5/2-G-5.08"
+			(at 52 100.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				) (justify left))
+		)
+		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical"
+			(at 60.96 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.phoenixcontact.com/en-us/products/pcb-header-mstbva-25-2-g-508-1755736"
+			(at 60.96 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated"
+			(at 60.96 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Config_A" "Populate (Fixed-Polarity 5V STEM Kit Power Input)"
+			(at 60.96 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Config_B" "Populate (Direct High-Current Power Input)"
+			(at 60.96 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1755736 (MSTBVA 2,5/ 2-G-5,08)"
+			(at 60.96 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 60.96 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mating_Plug" "1757019 (MSTB 2,5/ 2-ST-5,08, 24-12 AWG screw plug)"
+			(at 60.96 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating" "12A IEC / 15A UL, 320V, Polarized 5.08mm"
+			(at 60.96 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e25d3f74-72b4-4c7b-9117-80129334f364")
+		)
+		(pin "2"
+			(uuid "ebd67544-21aa-4f74-9f19-bffbff57e1ac")
+		)
+		(instances
+			(project "R260_Motor_Breakout"
+				(path "/6dd51442-af23-43c4-a1c3-5cd920b37940"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 66.04 104.14) (xy 96.52 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "518fe763-19f3-49b5-a088-e2c23e4bf169")
+	)
+	(wire
+		(pts
+			(xy 96.52 104.14) (xy 96.52 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2080b249-9f16-4595-94c1-0e6793275c71")
+	)
+	(junction
+		(at 96.52 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91695d8e-384a-4e56-879e-16e5b5f8eb7f")
+	)
+	(wire
+		(pts
+			(xy 66.04 106.68) (xy 101.6 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df9023ca-8192-4016-8da8-a68d23834303")
+	)
+	(wire
+		(pts
+			(xy 101.6 106.68) (xy 101.6 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a43c1bd-0263-4f42-a39a-474f6c1b526d")
+	)
+	(junction
+		(at 101.6 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "be5338a8-03e0-4c5e-a43d-b1fcc55bfeda")
 	)
 	(sheet_instances
 		(path "/"
