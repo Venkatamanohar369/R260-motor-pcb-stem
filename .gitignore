@@ -14,3 +14,9 @@ Project Logs*/
 
 # Unverified / generated fabrication outputs (do not commit until verified)
 Project Outputs*/
+
+# KiCad local state and MCP auto-backups
+*.kicad_prl
+fp-info-cache
+.mcp-backups/
+.history/
