@@ -1,0 +1,16 @@
+# Local backups and Altium auto-generated history/previews/logs
+Backups/
+History/
+__Previews/
+Project Logs*/
+*.SchDocPreview
+*.PcbDocPreview
+
+# Altium lock and temporary files
+~*
+*.tmp
+*.log
+*.LOG
+
+# Unverified / generated fabrication outputs (do not commit until verified)
+Project Outputs*/
