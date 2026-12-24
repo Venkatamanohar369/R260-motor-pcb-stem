@@ -7,7 +7,7 @@
   (tags "R260 DC motor THT portrait 18mm pitch")
 
   (property "Reference" "REF**" (at 0 -5 0)
-    (layer "F.SilkS")
+    (layer "F.Fab")
     (uuid "4b9ad738-0030-4874-8c0a-430e8ba9cd65")
     (effects (font (size 1 1) (thickness 0.15)))
   )
