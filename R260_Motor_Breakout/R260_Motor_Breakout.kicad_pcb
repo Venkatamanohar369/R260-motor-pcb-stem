@@ -54,6 +54,44 @@
 		)
 		(capping no)
 		(filling no)
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.07)
+			)
+			(layer "dielectric 1"
+				(type "core")
+				(thickness 1.44)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.07)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(dielectric_constraints no)
+		)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -94,7 +132,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "03f8b977-1b44-4d35-b8a6-b9647ac8eb02")
-		(at 17 2.3)
+		(at 17.58 14.5)
 		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x01 2.54mm single row")
 		(property "Reference" "J2"
@@ -108,7 +146,7 @@
 				)
 			)
 		)
-		(property "Value" "PS-"
+		(property "Value" "SENSE-"
 			(at 0 2.38 0)
 			(layer "F.Fab")
 			(uuid "66c4f333-6d5c-4ec8-8571-e0c4e8ced3ac")
@@ -150,6 +188,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Prototyping_Role" "Low-current voltage monitor / sense tap ONLY (do NOT route motor current through breadboard)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6f92a32-905a-4492-bf41-7a0f3253250d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -315,7 +364,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "0b9fee36-8cfd-4107-baac-7ea8613499ab")
-		(at 8 28.2)
+		(at 7.42 42.44)
 		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x01 2.54mm single row")
 		(property "Reference" "J3"
@@ -538,7 +587,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "30655020-eb3c-40e5-8bf1-7d284408b7d0")
-		(at 8 2.3)
+		(at 7.42 14.5)
 		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x01 2.54mm single row")
 		(property "Reference" "J1"
@@ -553,7 +602,7 @@
 				)
 			)
 		)
-		(property "Value" "PS+"
+		(property "Value" "SENSE+"
 			(at 0 2.38 0)
 			(layer "F.Fab")
 			(uuid "6a128953-0e33-49b8-9c11-e6c875adcfb9")
@@ -595,6 +644,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Prototyping_Role" "Low-current voltage monitor / sense tap ONLY (do NOT route motor current through breadboard)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea10b48e-4911-4fb0-ba8a-75b24391180f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -760,7 +820,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "464ac8a4-6bd8-43e2-b6b7-8cc461a2b14b")
-		(at 17 28.2)
+		(at 17.58 42.44)
 		(descr "Through hole straight pin header, 1x01, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x01 2.54mm single row")
 		(property "Reference" "J4"
@@ -983,7 +1043,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "8093ff9b-80a1-45c1-a342-b62dc61dda82")
-		(at 12.5 7.8)
+		(at 12.5 12.2)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C1"
@@ -1187,7 +1247,7 @@
 	(footprint "R260_Motor_Breakout:DPAK_TO-252AA_Vishay_95519"
 		(layer "F.Cu")
 		(uuid "8461e681-f2c4-4062-b221-34ce395f7975")
-		(at 9.75 22.75 180)
+		(at 9.75 36.75 180)
 		(descr "Vishay DPAK (TO-252AA) Document 95519 recommended pad layout for VS-10WQ045FNHM3 (1,3=Anode; 2,4=Cathode tab)")
 		(tags "DPAK TO-252AA Vishay 95519 VS-10WQ045FNHM3 Schottky")
 		(property "Reference" "D1"
@@ -1405,14 +1465,14 @@
 	)
 	(footprint "R260_Motor_Breakout:Motor_R260_THT_Provisional"
 		(layer "F.Cu")
-		(uuid "986981e7-ffee-4315-bda6-224674df6fdf")
-		(at 12.5 15)
+		(uuid "8d120262-7a41-46d5-a8b4-f8d502c8d622")
+		(at 12.5 28.8)
 		(descr "R260 DC motor THT terminal slots (18.0 mm pitch, 6.0 mm circular pads, 2.0 mm gap to 8.0 mm central NPTH boss cutout; slot dims provisional)")
 		(tags "R260 DC motor THT portrait 18mm pitch")
 		(property "Reference" "M1"
-			(at 0 0 0)
+			(at 0 -5 0)
 			(layer "F.Fab")
-			(uuid "bda97802-2a35-4edd-8b5f-3cf8479a7276")
+			(uuid "15f9c6f0-6c89-484b-8a1e-4576a5aca59c")
 			(effects
 				(font
 					(size 1 1)
@@ -1423,7 +1483,7 @@
 		(property "Value" "R260"
 			(at 0 5 0)
 			(layer "F.Fab")
-			(uuid "422446f3-47a4-4d07-88bc-8d76070a385d")
+			(uuid "5a327068-a2aa-4e32-a6b9-46d95a8d876e")
 			(effects
 				(font
 					(size 1 1)
@@ -1434,7 +1494,7 @@
 		(property "Datasheet" ""
 			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "feb14c4e-ff33-4873-a5f4-8b2aa54c128e")
+			(uuid "6e10a6a9-9fe5-40df-a61d-64d252d6d620")
 			(effects
 				(font
 					(size 1 1)
@@ -1446,7 +1506,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7b716af3-05d2-49c0-bdc1-2f388569dfa3")
+			(uuid "be195fb2-c41f-4e15-b3e5-e7907833d51d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1457,16 +1517,18 @@
 		(sheetname "R260_Motor_Breakout")
 		(sheetfile "R260_Motor_Breakout.kicad_sch")
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -12.1 -4.2)
-			(end 12.1 4.2)
+		(fp_poly
+			(pts
+				(xy -12.25 -3.25) (xy -4 -3.25) (xy -2.5 -4.12) (xy 2.5 -4.12) (xy 4 -3.25) (xy 12.25 -3.25) (xy 12.25 3.25)
+				(xy 4 3.25) (xy 2.5 4.12) (xy -2.5 4.12) (xy -4 3.25) (xy -12.25 3.25)
+			)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "269ffa0f-bb06-4275-a233-052c58e1b28b")
+			(uuid "918a3f78-b172-4d1c-a61d-81c00514608f")
 		)
 		(fp_rect
 			(start -12 -4.1)
@@ -1477,14 +1539,14 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "fed6b4f2-ce30-48da-bfce-d3a29dc91233")
+			(uuid "1e5e10b8-774c-4fbf-86d5-d4e976098e3a")
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 8 8)
 			(drill 8)
 			(layers "*.Cu" "*.Mask")
-			(uuid "3eff6624-d1db-4c03-bbc7-a60c2286ac69")
+			(uuid "8d3c4908-a398-434b-8168-22fb4541bb9f")
 		)
 		(pad "1" thru_hole circle
 			(at -9 0)
@@ -1493,7 +1555,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PS+")
-			(uuid "43135fdd-8db3-41dc-ba2e-ccd2e156b692")
+			(uuid "8c4ddfb6-bf5c-4426-8387-f0415e48066a")
 		)
 		(pad "2" thru_hole circle
 			(at 9 0)
@@ -1502,9 +1564,412 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PS-")
-			(uuid "18f89706-96c4-4c14-b3e4-8e966a2cb2da")
+			(uuid "ade21efb-7692-437e-8a78-2143aaae86a1")
 		)
 		(embedded_fonts no)
+	)
+	(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical"
+		(layer "F.Cu")
+		(uuid "fa457d8d-f604-4ca0-9683-86d579df529a")
+		(at 9.96 6.2)
+		(descr "Generic Phoenix Contact connector footprint for: MSTBVA_2,5/2-G-5,08; number of pins: 02; pin pitch: 5.08mm; Vertical || order number: 1755736 12A || order number: 1924305 16A (HC)")
+		(tags "phoenix_contact connector MSTBVA_01x02_G_5.08mm")
+		(property "Reference" "J5"
+			(at 2.54 -6 0)
+			(layer "F.Fab")
+			(uuid "b2a14363-72bf-4cd7-9d83-29eec6602973")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MSTBVA_2.5/2-G-5.08"
+			(at 2.54 5 0)
+			(layer "F.Fab")
+			(uuid "af5d6bc3-fbd8-465f-96b7-e80ec1c7fa58")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.phoenixcontact.com/en-us/products/pcb-header-mstbva-25-2-g-508-1755736"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6f8c3d0-0bfe-4549-906c-232bd04981c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2fa4332a-e773-4fcc-ac59-2e8f1444a250")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "connector/PhoenixContact"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "375d6143-ff94-435d-8570-b03e2220761c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Config_A" "Populate (Fixed-Polarity 5V STEM Kit Power Input)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "231a15a4-6233-43bf-9297-fab55afb04c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Config_B" "Populate (Direct High-Current Power Input)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b9bf656-1dbf-48ff-957e-2ac0436c1726")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1755736 (MSTBVA 2,5/ 2-G-5,08)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f3635e0-ff88-4a75-9bfd-9c5efa2c3284")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb82e8c9-d498-491f-bcc7-203c571cd658")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mating_Plug" "1757019 (MSTB 2,5/ 2-ST-5,08, 24-12 AWG screw plug)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a0a537f5-d982-414f-8761-8379f1088430")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" "12A IEC / 15A UL, 320V, Polarized 5.08mm"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "596e50f6-11a8-4e13-9dcd-79aa2640de0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/b5468832-532e-4b47-94aa-7006d292b9fa")
+		(sheetname "R260_Motor_Breakout")
+		(sheetfile "R260_Motor_Breakout.kicad_sch")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.65 -4.1)
+			(end -1.11 -4.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "aca3f41a-74f6-45c2-a800-2d4712e29822")
+		)
+		(fp_line
+			(start -2.74 -3.1)
+			(end 7.82 -3.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a64757c5-24e1-4ba0-9632-9638de0640e8")
+		)
+		(fp_line
+			(start -2.74 2.2)
+			(end -2.74 -3.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8671ff8a-40f1-4d49-adc4-1bf64e9bfc08")
+		)
+		(fp_line
+			(start -2 2.2)
+			(end -2.74 2.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "be7a44c6-cf73-4748-ad3b-f2a3e9c3efca")
+		)
+		(fp_line
+			(start -0.3 -5.71)
+			(end 0.3 -5.71)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d35f9066-9ac2-49f2-be23-e0f68dc0b973")
+		)
+		(fp_line
+			(start 0 -5.11)
+			(end -0.3 -5.71)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d86bcf33-f3f3-4543-ba9b-c0d78e098df1")
+		)
+		(fp_line
+			(start 0.3 -5.71)
+			(end 0 -5.11)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5add2a75-47c2-4f4d-bb51-0410a1fa2767")
+		)
+		(fp_line
+			(start 1 -4.1)
+			(end 4.08 -4.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2a48b275-2086-43e9-9511-66440c8b51bc")
+		)
+		(fp_line
+			(start 2 2.2)
+			(end 3.08 2.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6ec310f7-630f-4280-b6be-b78842211cad")
+		)
+		(fp_line
+			(start 7.82 -3.1)
+			(end 7.82 2.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3af58cb2-725a-47bb-91af-3fa5ee7c3dfc")
+		)
+		(fp_line
+			(start 7.82 2.2)
+			(end 7.08 2.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b449b989-19aa-468e-b2f3-9df363a9a0f3")
+		)
+		(fp_line
+			(start 8.73 -4.1)
+			(end 6.19 -4.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5a39eb3a-9c75-4c9e-b5e4-ec148f1f3588")
+		)
+		(fp_rect
+			(start -3.65 -4.91)
+			(end 8.73 3.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "14891db4-a99a-487f-ba7d-6d2dac9acb1a")
+		)
+		(fp_rect
+			(start -1 -4.91)
+			(end 1 -3.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "67ef5467-a448-4d49-a1aa-c9e801d34aec")
+		)
+		(fp_rect
+			(start 4.08 -4.91)
+			(end 6.08 -3.1)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "060f5718-8110-4cf6-abdf-de239253762f")
+		)
+		(fp_arc
+			(start 1.986842 2.215821)
+			(mid -0.010289 3.142758)
+			(end -2 2.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6e23b672-1f0b-4675-912c-711ec6bb4469")
+		)
+		(fp_arc
+			(start 7.066842 2.215821)
+			(mid 5.069711 3.142758)
+			(end 3.08 2.2)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f62e774c-9fb0-4ac3-8975-703c3917958b")
+		)
+		(fp_rect
+			(start -4.04 -5.3)
+			(end 9.13 4.3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "6efc71bd-4a1a-44f7-be76-e15e6839a016")
+		)
+		(fp_line
+			(start -0.5 -3.55)
+			(end 0.5 -3.55)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "90f43a11-1a99-4b7a-aca3-361b0202dc61")
+		)
+		(fp_line
+			(start 0 -2.55)
+			(end -0.5 -3.55)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6bc940b1-d8c9-4db2-8d28-f5ca7e274514")
+		)
+		(fp_line
+			(start 0.5 -3.55)
+			(end 0 -2.55)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "efb93847-7854-46b0-9d60-f7b4cce55f39")
+		)
+		(fp_rect
+			(start -3.54 -4.8)
+			(end 8.62 3.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6c1e4f5f-519f-434c-9eeb-716a12cc0122")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 2.54 -4.1 0)
+			(layer "F.Fab")
+			(uuid "235e6165-c4fc-43c1-9b68-92600a8c60f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at 0 0)
+			(size 2.08 3.6)
+			(drill 1.4)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.120192)
+			(net "/PS+")
+			(uuid "77146996-31a0-4b56-9ce5-922ddbbd8e43")
+		)
+		(pad "2" thru_hole oval
+			(at 5.08 0)
+			(size 2.08 3.6)
+			(drill 1.4)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/PS-")
+			(uuid "ecdd3a5c-e2a4-41d7-acf6-f05b1d62ea7c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Phoenix_MSTB.3dshapes/PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(gr_line
 		(start 0 0)
@@ -1517,7 +1982,7 @@
 		(uuid "e2310584-8a54-4146-9fc2-4281882661cd")
 	)
 	(gr_line
-		(start 0 30)
+		(start 0 45)
 		(end 0 0)
 		(stroke
 			(width 0.1)
@@ -1528,7 +1993,7 @@
 	)
 	(gr_line
 		(start 25 0)
-		(end 25 30)
+		(end 25 45)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -1537,8 +2002,8 @@
 		(uuid "ac769e39-6de6-4a53-b1fe-f1390b0f66da")
 	)
 	(gr_line
-		(start 25 30)
-		(end 0 30)
+		(start 25 45)
+		(end 0 45)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -1546,46 +2011,82 @@
 		(layer "Edge.Cuts")
 		(uuid "4ac6f367-cb57-408c-9c6f-c8fb48f6868b")
 	)
-	(gr_text "PS+"
-		(at 3.4 2.3 0)
+	(gr_text "MOTOR POWER: DIRECT WIRED INPUT"
+		(at 12.5 18 0)
 		(layer "F.SilkS")
-		(uuid "20731a34-31b0-4440-ab85-0756b3a2cd65")
+		(uuid "4364a8aa-2b12-4c9f-9614-92b7e1d1c003")
 		(effects
 			(font
-				(size 0.9 0.9)
-				(thickness 0.18)
+				(size 0.8 0.8)
+				(thickness 0.14)
 				(bold yes)
 			)
 		)
 	)
-	(gr_text "PS-"
-		(at 21.6 2.3 0)
+	(gr_text "- NOT THROUGH BREADBOARD"
+		(at 12.5 19.6 0)
 		(layer "F.SilkS")
-		(uuid "01279e56-9e6d-4159-9bdf-1955f594b188")
+		(uuid "4364a8aa-2b12-4c9f-9614-92b7e1d1c004")
 		(effects
 			(font
-				(size 0.9 0.9)
-				(thickness 0.18)
+				(size 0.8 0.8)
+				(thickness 0.14)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "10WQ045"
+		(at 12.5 42.44 0)
+		(layer "F.SilkS")
+		(uuid "be0d9fc2-cf9a-4eed-a76d-22514e9bbbae")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "S+"
+		(at 3.6 14.5 0)
+		(layer "F.SilkS")
+		(uuid "4364a8aa-2b12-4c9f-9614-92b7e1d1c001")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.16)
 				(bold yes)
 			)
 		)
 	)
 	(gr_text "0.1uF"
-		(at 12.5 4.5 0)
+		(at 12.5 14.5 0)
 		(layer "F.SilkS")
 		(uuid "4bd2f514-6a10-4966-863c-f80cda29ca4a")
 		(effects
 			(font
-				(size 1 1)
-				(thickness 0.2)
+				(size 0.85 0.85)
+				(thickness 0.16)
 				(bold yes)
 			)
 		)
 	)
-	(gr_text "1N4148"
-		(at 12.5 25 0)
+	(gr_text "S-"
+		(at 21.4 14.5 0)
 		(layer "F.SilkS")
-		(uuid "be0d9fc2-cf9a-4eed-a76d-22514e9bbbae")
+		(uuid "4364a8aa-2b12-4c9f-9614-92b7e1d1c002")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.16)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "PS+"
+		(at 2.9 6.2 0)
+		(layer "F.SilkS")
+		(uuid "20731a34-31b0-4440-ab85-0756b3a2cd65")
 		(effects
 			(font
 				(size 1 1)
@@ -1595,19 +2096,31 @@
 		)
 	)
 	(gr_text "SS"
-		(at 3 26.5 0)
+		(at 3.2 42.44 0)
 		(layer "F.SilkS")
 		(uuid "56a62094-a09a-4f5b-b6bb-2998acecd8a2")
 		(effects
 			(font
-				(size 1.1 1.1)
-				(thickness 0.22)
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "PS-"
+		(at 22.1 6.2 0)
+		(layer "F.SilkS")
+		(uuid "01279e56-9e6d-4159-9bdf-1955f594b188")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
 				(bold yes)
 			)
 		)
 	)
 	(gr_text "+"
-		(at 3.5 10.2 0)
+		(at 3.5 24 0)
 		(layer "F.SilkS")
 		(uuid "05637dc7-ec4a-4c4b-ae06-bb93df2c9961")
 		(effects
@@ -1619,7 +2132,7 @@
 		)
 	)
 	(gr_text "-"
-		(at 21.5 10.2 0)
+		(at 21.5 24 0)
 		(layer "F.SilkS")
 		(uuid "4b6679aa-d2f5-4551-bbe4-660c68115265")
 		(effects
@@ -1646,41 +2159,39 @@
 		)
 		(polygon
 			(pts
-				(xy 0.4 4.099999) (xy 3.4 1.1) (xy 9.2 1.1) (xy 9.2 5.6) (xy 12.25 5.6) (xy 12.25 26.25) (xy 3.4 26.25)
-				(xy 0.4 23.25)
+				(xy 0.4 4.1) (xy 3.4 1.1) (xy 12.25 1.1) (xy 12.25 40.4) (xy 3.4 40.4) (xy 0.4 37.4)
 			)
 		)
 		(filled_polygon
 			(layer "F.Cu")
 			(pts
-				(xy 9.093106 1.105023) (xy 9.108104 1.109427) (xy 9.166855 1.147172) (xy 9.168042 1.148541) (xy 9.195518 1.203402)
-				(xy 9.197163 1.21096) (xy 9.2 1.237331) (xy 9.2 5.6) (xy 12.10817 5.6) (xy 12.143106 5.605023) (xy 12.158104 5.609427)
-				(xy 12.216855 5.647172) (xy 12.218042 5.648541) (xy 12.245518 5.703402) (xy 12.247163 5.71096) (xy 12.25 5.737331)
-				(xy 12.25 10.62368) (xy 12.244975 10.658624) (xy 12.24057 10.673622) (xy 12.202811 10.732379) (xy 12.199276 10.735443)
-				(xy 12.14968 10.761643) (xy 12.147056 10.762335) (xy 12.126244 10.765962) (xy 11.944662 10.781849)
-				(xy 11.589837 10.844416) (xy 11.585529 10.844792) (xy 11.581203 10.845814) (xy 11.579555 10.846173)
-				(xy 11.577482 10.846693) (xy 11.569714 10.848526) (xy 11.567017 10.84955) (xy 11.220644 10.942359)
-				(xy 10.871863 11.069303) (xy 10.535478 11.226163) (xy 10.535464 11.22617) (xy 10.21403 11.41175)
-				(xy 10.21402 11.411756) (xy 9.909986 11.624643) (xy 9.625662 11.863221) (xy 9.363221 12.125662)
-				(xy 9.124643 12.409986) (xy 8.911756 12.71402) (xy 8.91175 12.71403) (xy 8.72617 13.035464) (xy 8.726163 13.035478)
-				(xy 8.569303 13.371863) (xy 8.442359 13.720644) (xy 8.346302 14.079138) (xy 8.346298 14.079161)
-				(xy 8.281849 14.444663) (xy 8.2495 14.814413) (xy 8.2495 15.185585) (xy 8.281849 15.555335) (xy 8.346298 15.920837)
-				(xy 8.346302 15.92086) (xy 8.442359 16.279354) (xy 8.569303 16.628135) (xy 8.726163 16.96452) (xy 8.726167 16.964528)
-				(xy 8.911746 17.285963) (xy 8.911757 17.28598) (xy 9.124643 17.590012) (xy 9.297083 17.795517) (xy 9.363217 17.874332)
-				(xy 9.625668 18.136783) (xy 9.682731 18.184664) (xy 9.743886 18.23598) (xy 9.743889 18.235982) (xy 9.909991 18.375359)
-				(xy 10.213156 18.587637) (xy 10.213908 18.588174) (xy 10.213975 18.588217) (xy 10.214031 18.588249)
-				(xy 10.214032 18.58825) (xy 10.535468 18.773831) (xy 10.535475 18.773834) (xy 10.535664 18.773931)
-				(xy 10.536447 18.774287) (xy 10.692909 18.847247) (xy 10.871853 18.930691) (xy 10.871863 18.930695)
-				(xy 11.132566 19.025582) (xy 11.132565 19.025582) (xy 11.173721 19.040561) (xy 11.218828 19.056978)
-				(xy 11.220405 19.05758) (xy 11.222273 19.058231) (xy 11.222336 19.058254) (xy 11.225836 19.059029)
-				(xy 11.333267 19.087815) (xy 11.579147 19.153699) (xy 11.94467 19.218151) (xy 12.119048 19.233407)
-				(xy 12.153403 19.241451) (xy 12.167963 19.247147) (xy 12.223223 19.289892) (xy 12.225979 19.293697)
-				(xy 12.247738 19.345355) (xy 12.248199 19.34803) (xy 12.25 19.369089) (xy 12.25 23.65817) (xy 12.244975 23.693114)
-				(xy 12.24057 23.708112) (xy 12.202827 23.766855) (xy 12.201458 23.768042) (xy 12.146597 23.795518)
-				(xy 12.139039 23.797163) (xy 12.112668 23.8) (xy 3.469192 23.8) (xy 3.434256 23.794977) (xy 3.409014 23.787565)
-				(xy 3.356269 23.756269) (xy 0.549426 20.949426) (xy 0.528274 20.92117) (xy 0.515667 20.898081) (xy 0.5005 20.838656)
-				(xy 0.5005 4.06869) (xy 0.505522 4.033757) (xy 0.512934 4.008512) (xy 0.544228 3.95577) (xy 3.351076 1.148923)
-				(xy 3.379326 1.127775) (xy 3.402418 1.115167) (xy 3.461843 1.1) (xy 9.05817 1.1)
+				(xy 12.143106 1.105023) (xy 12.158104 1.109427) (xy 12.216855 1.147172) (xy 12.218042 1.148541)
+				(xy 12.245518 1.203402) (xy 12.247163 1.21096) (xy 12.25 1.237331) (xy 12.25 24.42368) (xy 12.244975 24.458624)
+				(xy 12.24057 24.473622) (xy 12.202811 24.532379) (xy 12.199276 24.535443) (xy 12.14968 24.561643)
+				(xy 12.147056 24.562335) (xy 12.126244 24.565962) (xy 11.944662 24.581849) (xy 11.589837 24.644416)
+				(xy 11.585529 24.644792) (xy 11.581203 24.645814) (xy 11.579555 24.646173) (xy 11.577482 24.646693)
+				(xy 11.569714 24.648526) (xy 11.567017 24.64955) (xy 11.220644 24.742359) (xy 10.871863 24.869303)
+				(xy 10.535478 25.026163) (xy 10.535464 25.02617) (xy 10.21403 25.21175) (xy 10.21402 25.211756)
+				(xy 9.909986 25.424643) (xy 9.625662 25.663221) (xy 9.363221 25.925662) (xy 9.124643 26.209986)
+				(xy 8.911756 26.51402) (xy 8.91175 26.51403) (xy 8.72617 26.835464) (xy 8.726163 26.835478) (xy 8.569303 27.171863)
+				(xy 8.442359 27.520644) (xy 8.346302 27.879138) (xy 8.346298 27.879161) (xy 8.281849 28.244663)
+				(xy 8.2495 28.614413) (xy 8.2495 28.985585) (xy 8.281849 29.355335) (xy 8.346298 29.720837) (xy 8.346302 29.72086)
+				(xy 8.442359 30.079354) (xy 8.569303 30.428135) (xy 8.726163 30.76452) (xy 8.726167 30.764528) (xy 8.911746 31.085963)
+				(xy 8.911757 31.08598) (xy 9.124643 31.390012) (xy 9.297083 31.595517) (xy 9.363217 31.674332) (xy 9.625668 31.936783)
+				(xy 9.682731 31.984664) (xy 9.743886 32.03598) (xy 9.743889 32.035982) (xy 9.909991 32.175359) (xy 10.213156 32.387637)
+				(xy 10.213908 32.388174) (xy 10.213975 32.388217) (xy 10.214031 32.388249) (xy 10.214032 32.38825)
+				(xy 10.535468 32.573831) (xy 10.535475 32.573834) (xy 10.535664 32.573931) (xy 10.536447 32.574287)
+				(xy 10.692909 32.647247) (xy 10.871853 32.730691) (xy 10.871863 32.730695) (xy 11.132566 32.825582)
+				(xy 11.132565 32.825582) (xy 11.173721 32.840561) (xy 11.218828 32.856978) (xy 11.220405 32.85758)
+				(xy 11.222273 32.858231) (xy 11.222336 32.858254) (xy 11.225836 32.859029) (xy 11.333267 32.887815)
+				(xy 11.579147 32.953699) (xy 11.94467 33.018151) (xy 12.119048 33.033407) (xy 12.153403 33.041451)
+				(xy 12.167963 33.047147) (xy 12.223223 33.089892) (xy 12.225979 33.093697) (xy 12.247738 33.145355)
+				(xy 12.248199 33.14803) (xy 12.25 33.169089) (xy 12.25 40.25817) (xy 12.244975 40.293114) (xy 12.24057 40.308112)
+				(xy 12.202827 40.366855) (xy 12.201458 40.368042) (xy 12.146597 40.395518) (xy 12.139039 40.397163)
+				(xy 12.112668 40.4) (xy 3.469192 40.4) (xy 3.434256 40.394977) (xy 3.409014 40.387565) (xy 3.356269 40.356269)
+				(xy 0.549426 37.549426) (xy 0.528274 37.52117) (xy 0.515667 37.498081) (xy 0.5005 37.438656) (xy 0.5005 4.068691)
+				(xy 0.505522 4.033758) (xy 0.512934 4.008513) (xy 0.544228 3.955771) (xy 3.351076 1.148923) (xy 3.379326 1.127775)
+				(xy 3.402418 1.115167) (xy 3.461843 1.1) (xy 12.10817 1.1)
 			)
 		)
 	)
@@ -1700,32 +2211,30 @@
 		)
 		(polygon
 			(pts
-				(xy 12.75 5.6) (xy 15.8 5.6) (xy 15.8 1.1) (xy 21.6 1.1) (xy 24.6 4.099999) (xy 24.6 23.25) (xy 21.6 26.25)
-				(xy 12.75 26.25)
+				(xy 12.75 1.1) (xy 21.6 1.1) (xy 24.6 4.1) (xy 24.6 37.4) (xy 21.6 40.4) (xy 12.75 40.4)
 			)
 		)
 		(filled_polygon
 			(layer "F.Cu")
 			(pts
-				(xy 21.615677 1.119685) (xy 21.636319 1.136319) (xy 24.463181 3.96318) (xy 24.496666 4.024503) (xy 24.4995 4.050861)
-				(xy 24.4995 20.849138) (xy 24.479815 20.916177) (xy 24.463181 20.936819) (xy 21.636319 23.763681)
-				(xy 21.574996 23.797166) (xy 21.548638 23.8) (xy 12.874 23.8) (xy 12.806961 23.780315) (xy 12.761206 23.727511)
-				(xy 12.75 23.676) (xy 12.75 19.358488) (xy 12.769685 19.291449) (xy 12.822489 19.245694) (xy 12.863187 19.234961)
-				(xy 13.05533 19.218151) (xy 13.420853 19.153699) (xy 13.779368 19.057635) (xy 14.128145 18.930691)
-				(xy 14.464532 18.773831) (xy 14.785968 18.58825) (xy 15.090005 18.375361) (xy 15.374332 18.136783)
-				(xy 15.636783 17.874332) (xy 15.875361 17.590005) (xy 16.08825 17.285968) (xy 16.273831 16.964532)
-				(xy 16.430691 16.628145) (xy 16.557635 16.279368) (xy 16.653699 15.920853) (xy 16.718151 15.55533)
-				(xy 16.7505 15.185581) (xy 16.7505 14.814419) (xy 16.718151 14.44467) (xy 16.653699 14.079147) (xy 16.557635 13.720632)
-				(xy 16.525582 13.632566) (xy 16.430693 13.371859) (xy 16.273835 13.035477) (xy 16.273827 13.035461)
-				(xy 16.262177 13.015283) (xy 16.08825 12.714032) (xy 16.088242 12.714021) (xy 16.088238 12.714014)
-				(xy 15.87536 12.409993) (xy 15.63678 12.125665) (xy 15.374334 11.863219) (xy 15.090006 11.624639)
-				(xy 14.785985 11.411761) (xy 14.785974 11.411754) (xy 14.785968 11.41175) (xy 14.69047 11.356614)
-				(xy 14.464538 11.226172) (xy 14.464522 11.226164) (xy 14.12814 11.069306) (xy 13.779361 10.942362)
-				(xy 13.42086 10.846303) (xy 13.420863 10.846303) (xy 13.420853 10.846301) (xy 13.369246 10.837201)
-				(xy 13.055332 10.781849) (xy 13.055334 10.781849) (xy 12.863192 10.765038) (xy 12.798123 10.739585)
-				(xy 12.757145 10.682994) (xy 12.75 10.64151) (xy 12.75 5.724) (xy 12.769685 5.656961) (xy 12.822489 5.611206)
-				(xy 12.874 5.6) (xy 15.8 5.6) (xy 15.8 1.224) (xy 15.819685 1.156961) (xy 15.872489 1.111206) (xy 15.924 1.1)
-				(xy 21.548638 1.1)
+				(xy 21.615677 1.119685) (xy 21.636319 1.136319) (xy 24.463181 3.963181) (xy 24.496666 4.024504)
+				(xy 24.4995 4.050862) (xy 24.4995 37.449138) (xy 24.479815 37.516177) (xy 24.463181 37.536819) (xy 21.636319 40.363681)
+				(xy 21.574996 40.397166) (xy 21.548638 40.4) (xy 12.874 40.4) (xy 12.806961 40.380315) (xy 12.761206 40.327511)
+				(xy 12.75 40.276) (xy 12.75 33.158488) (xy 12.769685 33.091449) (xy 12.822489 33.045694) (xy 12.863187 33.034961)
+				(xy 13.05533 33.018151) (xy 13.420853 32.953699) (xy 13.779368 32.857635) (xy 14.128145 32.730691)
+				(xy 14.464532 32.573831) (xy 14.785968 32.38825) (xy 15.090005 32.175361) (xy 15.374332 31.936783)
+				(xy 15.636783 31.674332) (xy 15.875361 31.390005) (xy 16.08825 31.085968) (xy 16.273831 30.764532)
+				(xy 16.430691 30.428145) (xy 16.557635 30.079368) (xy 16.653699 29.720853) (xy 16.718151 29.35533)
+				(xy 16.7505 28.985581) (xy 16.7505 28.614419) (xy 16.718151 28.24467) (xy 16.653699 27.879147) (xy 16.557635 27.520632)
+				(xy 16.525582 27.432566) (xy 16.430693 27.171859) (xy 16.273835 26.835477) (xy 16.273827 26.835461)
+				(xy 16.262177 26.815283) (xy 16.08825 26.514032) (xy 16.088242 26.514021) (xy 16.088238 26.514014)
+				(xy 15.87536 26.209993) (xy 15.63678 25.925665) (xy 15.374334 25.663219) (xy 15.090006 25.424639)
+				(xy 14.785985 25.211761) (xy 14.785974 25.211754) (xy 14.785968 25.21175) (xy 14.69047 25.156614)
+				(xy 14.464538 25.026172) (xy 14.464522 25.026164) (xy 14.12814 24.869306) (xy 13.779361 24.742362)
+				(xy 13.42086 24.646303) (xy 13.420863 24.646303) (xy 13.420853 24.646301) (xy 13.369246 24.637201)
+				(xy 13.055332 24.581849) (xy 13.055334 24.581849) (xy 12.863192 24.565038) (xy 12.798123 24.539585)
+				(xy 12.757145 24.482994) (xy 12.75 24.44151) (xy 12.75 1.224) (xy 12.769685 1.156961) (xy 12.822489 1.111206)
+				(xy 12.874 1.1) (xy 21.548638 1.1)
 			)
 		)
 	)
