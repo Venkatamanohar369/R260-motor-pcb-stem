@@ -1,13 +1,28 @@
 # Local backups, history, and temporary logs
 Backups/
 History/
+*-backups/
 ~*
 *.tmp
 *.log
 *.LOG
+*.bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
 
-# KiCad local state and MCP auto-backups
+# KiCad local state, lock files, and MCP auto-backups
 *.kicad_prl
+*.lck
 fp-info-cache
 .mcp-backups/
 .history/
+
+# Generated manufacturing outputs (uncomment if you do not want to commit fab outputs)
+# gerbers/
+# production/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
