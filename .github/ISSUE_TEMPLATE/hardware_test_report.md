@@ -7,7 +7,7 @@ labels: enhancement
 
 ## Board Revision Tested
 - [ ] Upgraded Revision (`upgraded(main file)/`)
-- [ ] Original Revision (`R260_Motor_Breakout/original/`)
+- [ ] Original Revision (`original(old file)/original/`)
 
 ## Test Setup
 - **PCB Manufacturer & Spec:** (e.g., JLCPCB, 1.6 mm FR-4, 1 oz / 2 oz copper)
