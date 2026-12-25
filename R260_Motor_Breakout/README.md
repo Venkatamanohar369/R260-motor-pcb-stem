@@ -8,8 +8,8 @@ KiCad 10 reverse-engineering and upgrade of an **EdgeFX R260 brushed DC motor br
 
 ## Folder Contents
 
-- [`original/`](./original) — Photographs ([`photos/`](./original/photos)) and hand measurement sketches ([`sketches/`](./original/sketches)) of the original EdgeFX donor PCB.
-- [`upgraded/`](./upgraded) — Upgraded KiCad 10 project ([`.kicad_pro`](./upgraded/R260_Motor_Breakout.kicad_pro), [`.kicad_sch`](./upgraded/R260_Motor_Breakout.kicad_sch), [`.kicad_pcb`](./upgraded/R260_Motor_Breakout.kicad_pcb)), local symbol/footprint libraries & 3D model, matching [`BOM.csv`](./upgraded/BOM.csv), and 2D/3D renders.
+- [`original/`](./original) — Photographs of the original EdgeFX donor PCB ([`photos/`](./original/photos)) and KiCad 2D/3D renders of the original `1N4148` reconstruction ([`kicad_renders/`](./original/kicad_renders)).
+- [`upgraded(main file)/`](<../upgraded(main file)>) (at repository root) — Upgraded KiCad 10 project ([`.kicad_pro`](<../upgraded(main file)/R260_Motor_Breakout.kicad_pro>), [`.kicad_sch`](<../upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [`.kicad_pcb`](<../upgraded(main file)/R260_Motor_Breakout.kicad_pcb>)), local symbol/footprint libraries & 3D model, matching [`BOM.csv`](<../upgraded(main file)/BOM.csv>), and 2D/3D renders.
 
 ---
 
