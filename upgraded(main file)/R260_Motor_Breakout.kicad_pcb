@@ -100,6 +100,7 @@
 		(property "Reference" "J2"
 			(at 0 1.92 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "7f138637-6fe9-4400-9076-7a22c778e110")
 			(effects
 				(font
@@ -111,6 +112,7 @@
 		(property "Value" "PS-"
 			(at 0 2.38 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "66c4f333-6d5c-4ec8-8571-e0c4e8ced3ac")
 			(effects
 				(font
@@ -696,6 +698,7 @@
 		(property "Value" "PS+"
 			(at 0 2.38 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "6a128953-0e33-49b8-9c11-e6c875adcfb9")
 			(effects
 				(font
@@ -904,9 +907,9 @@
 		(descr "Vishay DPAK (TO-252AA) Document 95519 recommended pad layout for VS-10WQ045FNHM3 (1,3=Anode; 2,4=Cathode tab)")
 		(tags "DPAK TO-252AA Vishay 95519 VS-10WQ045FNHM3 Schottky")
 		(property "Reference" "D1"
-			(at 0 -4.4 180)
+			(at -2.25 -4.5 180)
 			(layer "F.Fab")
-			(uuid "1ccfe9ea-b8bf-4422-94ce-f5cb184fb619")
+			(uuid "361fa9cd-7187-478f-925e-7672486d3ba3")
 			(effects
 				(font
 					(size 1 1)
@@ -917,7 +920,7 @@
 		(property "Value" "VS-10WQ045FNHM3"
 			(at 0 4.4 180)
 			(layer "F.Fab")
-			(uuid "617e5bcb-cfba-4e43-ae49-0b49b3f23745")
+			(uuid "a7271e26-ee6a-428b-89ea-675dfcc6dafa")
 			(effects
 				(font
 					(size 1 1)
@@ -928,7 +931,8 @@
 		(property "Datasheet" "https://www.vishay.com/docs/94737/vs10wq045f.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
-			(uuid "6ec5a8ec-4933-4ec7-a91c-cebc0fc26346")
+			(hide yes)
+			(uuid "9ff92f73-7790-48a0-beac-49a574d8f782")
 			(effects
 				(font
 					(size 1 1)
@@ -940,7 +944,7 @@
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0b1b15fe-2188-45c8-8950-d2c20b27028e")
+			(uuid "c7905c15-e3da-4ba5-85c6-3f1fa470a12d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1366,7 +1370,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "0.1µF"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "c7858a22-3f3a-463c-80f2-e05cfb51e5eb")
@@ -1594,7 +1598,7 @@
 		(uuid "4ac6f367-cb57-408c-9c6f-c8fb48f6868b")
 	)
 	(gr_text "10WQ045"
-		(at 12.5 28.45 0)
+		(at 12.5 29 0)
 		(layer "F.SilkS")
 		(uuid "bc7c1595-9307-4453-a88d-f71053337e25")
 		(effects
