@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 7)
-  (lib (name "R260_Motor_Breakout")(type "KiCad")(uri "${KIPRJMOD}/R260_Motor_Breakout.kicad_sym")(options "")(descr "Project symbol library for R260_Motor_Breakout"))
-)
