@@ -1,4 +1,4 @@
-# Contributing to DIY STEM Kit PCBs
+# Contributing to R260-motor-pcb-stem
 
 Thanks for helping improve these open-hardware KiCad 10 designs!
 
