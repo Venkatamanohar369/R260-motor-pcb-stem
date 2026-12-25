@@ -1,32 +1,42 @@
 # R260 Motor Breakout
 
-KiCad 10 reverse-engineering and upgrade of a **donor R260 brushed DC motor breakout board** (`25 x 30 mm`), designed to stand upright on a solderless breadboard with the circular R260 motor mounted on the back.
+KiCad 10 reverse-engineering and power/EMI upgrade of a compact **25 x 30 mm R260 brushed DC motor breakout board** for 3–6 V STEM kits and breadboard prototyping. The cylindrical R260 motor mounts vertically on the back of the board so the four bottom pins drop straight into a breadboard.
 
-> **Status:** Design complete in KiCad (`0` ERC / `0` DRC errors). **NOT fabricated or hardware tested.**
+> **Status:** KiCad 10 ERC and DRC pass with 0 errors and 0 warnings. The board has **not** been fabricated or hardware tested yet, and several mechanical dimensions remain provisional pending a 1:1 printout fit check.
 
----
+## Original Donor Board vs. Upgraded Layout
 
-## Folder Contents
+| Original Donor Board (Front) | Original Donor Board (Motor Side) | Upgraded 2D Copper & Silkscreen |
+| :---: | :---: | :---: |
+| ![Original donor R260 motor breakout PCB front showing 1N4148 diode and unpopulated 0.1µF pads](./original/photos/lower.jpeg) | ![Original donor R260 motor breakout PCB with cylindrical R260 motor mounted on the rear](./original/photos/upper.jpeg) | ![Upgraded R260 motor breakout F.Cu and F.Silkscreen 2D layout render](<../upgraded(main file)/R260_Motor_Breakout_F.Cu_combined_top_2d_view.png>) |
 
-- [`original/`](./original) — Photographs of the original donor PCB ([`photos/`](./original/photos)) and KiCad 2D/3D renders of the original `1N4148` reconstruction ([`kicad_renders/`](./original/kicad_renders)).
-- [`upgraded(main file)/`](<../upgraded(main file)>) (at repository root) — Upgraded KiCad 10 project ([`.kicad_pro`](<../upgraded(main file)/R260_Motor_Breakout.kicad_pro>), [`.kicad_sch`](<../upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [`.kicad_pcb`](<../upgraded(main file)/R260_Motor_Breakout.kicad_pcb>)), local symbol/footprint libraries & 3D model, matching [`BOM.csv`](<../upgraded(main file)/BOM.csv>), and 2D/3D renders.
+Folders in this repository:
+- [`original/photos/`](./original/photos) — Photos of the original commercial donor board (`lower.jpeg`, `upper.jpeg`).
+- [`original/kicad_renders/`](./original/kicad_renders) — 2D/3D renders of the baseline reconstruction using the original `1N4148` diode.
+- [`upgraded(main file)/`](<../upgraded(main file)>) — Active KiCad 10 project ([schematic](<../upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [PCB](<../upgraded(main file)/R260_Motor_Breakout.kicad_pcb>), [project](<../upgraded(main file)/R260_Motor_Breakout.kicad_pro>)), custom libraries, 3D motor model, [`BOM.csv`](<../upgraded(main file)/BOM.csv>), and updated renders.
 
----
+## Design Upgrades Over the Donor Board
 
-## What Was Reverse-Engineered & Upgraded
+Keeping the original 25 x 30 mm outline, 8.0 mm central cutout, 6.0 mm motor pads at 18.0 mm pitch, and 4-pin bottom footprint:
 
-Starting from photos and physical measurements of the **donor** board (keeping its `25 x 30 mm` outline, `8.0 mm` central cutout, `6.0 mm` motor pads at `18.0 mm` pitch, and four 1-pin bottom headers):
+1. **Higher-rated flyback diode (`1N4148` → `VS-10WQ045FNHM3`):** Replaced the small-signal `1N4148` with a Vishay `10 A / 45 V` DPAK Schottky rectifier (`Pins 1, 3` Anode → `PS-`; `Pins 2, 4` Cathode tab, marked `K` on silkscreen → `PS+`) so motor inductive spikes do not overstress the clamp diode.
+2. **Populated brush-noise capacitor (`C1`, `0.1µF` 0805 X7R, 50 V):** Added a KEMET `C0805C104K5RACTU` capacitor across `PS+` and `PS-` (left unpopulated on the donor sample) to filter high-frequency commutator noise.
+3. **Thermal reliefs & copper cleanup:** Added 0.5 mm-gap thermal reliefs on headers `J1`–`J4` and capacitor `C1` for easier hand soldering while keeping solid copper pours on motor pads `M1` and diode `D1` for current and heat spreading. Shifted `J1`–`J4` down 0.75 mm to clear the DPAK package and removed 14 redundant tracks embedded inside the copper zones.
 
-1. **Upgraded Flyback Diode (`1N4148` → `VS-10WQ045FNHM3`):** Replaced the small `1N4148` (only rated for a few hundred mA) with a `10 A / 45 V` DPAK Schottky rectifier (`Pins 1, 3` Anode → `PS-`; `Pins 2, 4` Cathode tab, marked `K` on silkscreen → `PS+`) so motor inductive spikes will not overload the diode.
-2. **Fitted Decoupling Capacitor (`C1`, `0.1µF` `0805` X7R `50 V`):** Populated across `PS+` and `PS-` (empty pads on the donor sample) to suppress high-frequency brush noise.
-3. **Thermal Reliefs & Copper Cleanup:** Added `0.5 mm`-gap thermal reliefs on `J1-J4` and `C1` for easier soldering while keeping solid copper on `M1` and `D1` for current/heat flow, shifted `J1-J4` down `0.75 mm` to clear `D1`, and removed `14` redundant embedded tracks.
+## Bill of Materials
 
-*AI tools were used to help review, verify, and edit the KiCad layout and documentation.*
+Full BOM is in [`upgraded(main file)/BOM.csv`](<../upgraded(main file)/BOM.csv>):
 
----
+| Ref | Qty | Value / Part | Package / Footprint | Notes |
+| --- | --- | --- | --- | --- |
+| `C1` | 1 | `0.1µF` (`C0805C104K5RACTU`) | `C_0805_2012Metric` | 50 V X7R decoupling cap across `PS+` / `PS-` |
+| `D1` | 1 | `VS-10WQ045FNHM3` | `DPAK_TO-252AA_Vishay_95519` | 10 A, 45 V Schottky flyback diode (`K` → `PS+`, `A` → `PS-`); DNP for H-bridge |
+| `M1` | 1 | `R260` | `Motor_R260_THT_Provisional` | 3–6 V DC brushed motor (~20 mm OD; `1.0 x 2.4 mm` slots provisional) |
+| `J1`–`J2` | 2 | `PS+`, `PS-` | `PinHeader_1x01_P2.54mm_Vertical` | Power supply pins (`10.16 x 25.40 mm` provisional grid) |
+| `J3`–`J4` | 2 | `NC_SUPPORT_1`, `NC_SUPPORT_2` | `PinHeader_1x01_P2.54mm_Vertical` | Electrically isolated mechanical support pins |
 
-## Important Limits, Provisional Dimensions & Warnings
+## Electrical Limits & Provisional Dimensions
 
-- **Breadboard Current Limit (~2 A):** Standard solderless breadboards are rated for about `2 A`. Motor stall current is unmeasured; do not push heavy continuous motor current through breadboard spring contacts or MCU GPIO pins.
-- **Do Not Reverse Supply Polarity:** `D1` is a flyback clamp across `PS+` and `PS-`, not reverse-battery protection. Reversing polarity (or driving with a reversing H-bridge while `D1` is populated) shorts the supply.
-- **Provisional Dimensions:** User estimates (`~20 mm` circular motor OD, `~37-38 mm` overall length, `25 x 30 mm` board, `8.0 mm` cutout, `6.0 mm` pads) and provisional defaults (`10.16 x 25.40 mm` header grid and `1.0 x 2.4 mm` tab slots) are pending `1:1` printout and hardware testing.
+- **Do not reverse supply polarity or use an H-bridge (when `D1` is fitted):** `D1` sits directly across `PS+` and `PS-` as a flyback clamp, not reverse-battery protection. Reverse voltage or bipolar H-bridge switching will forward-bias `D1` and short the supply. For bidirectional H-bridge control, mark `D1` as DNP.
+- **Breadboard contact rating (~2 A):** Standard solderless breadboards are typically rated around 2 A. Motor stall current is not yet measured; avoid pulling heavy continuous or stall current through breadboard contacts or microcontroller GPIO pins.
+- **Provisional dimensions to verify before ordering:** The `~20 mm` circular motor OD, `~37–38 mm` overall length, `10.16 x 25.40 mm` header spacing, and `1.0 x 2.4 mm` motor tab slots should be confirmed against a 1:1 printout and physical hardware test.
