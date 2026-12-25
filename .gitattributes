@@ -1,0 +1,23 @@
+# Auto-detect text files and normalize line endings
+* text=auto eol=lf
+
+# KiCad design files and libraries
+*.kicad_pcb text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_sym text eol=lf
+*.kicad_mod text eol=lf
+fp-lib-table text eol=lf
+sym-lib-table text eol=lf
+
+# Documentation and data
+*.md text eol=lf
+*.csv text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wrl binary
+*.step binary
+*.stp binary
