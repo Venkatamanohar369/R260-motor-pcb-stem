@@ -18,7 +18,7 @@ KiCad 10 reverse-engineering and upgrade of an **EdgeFX R260 brushed DC motor br
 Starting from photos and physical measurements of the **EdgeFX** board (keeping its `25 x 30 mm` outline, `8.0 mm` central cutout, `6.0 mm` motor pads at `18.0 mm` pitch, and four 1-pin bottom headers):
 
 1. **Upgraded Flyback Diode (`1N4148` → `VS-10WQ045FNHM3`):** Replaced the small `1N4148` (only rated for a few hundred mA) with a `10 A / 45 V` DPAK Schottky rectifier (`Pins 1, 3` Anode → `PS-`; `Pins 2, 4` Cathode tab, marked `K` on silkscreen → `PS+`) so motor inductive spikes will not overload the diode.
-2. **Fitted Decoupling Capacitor (`C1`, `0.1 uF` `0805` X7R `50 V`):** Populated across `PS+` and `PS-` (empty pads on the donor sample) to suppress high-frequency brush noise.
+2. **Fitted Decoupling Capacitor (`C1`, `0.1µF` `0805` X7R `50 V`):** Populated across `PS+` and `PS-` (empty pads on the donor sample) to suppress high-frequency brush noise.
 3. **Thermal Reliefs & Copper Cleanup:** Added `0.5 mm`-gap thermal reliefs on `J1-J4` and `C1` for easier soldering while keeping solid copper on `M1` and `D1` for current/heat flow, shifted `J1-J4` down `0.75 mm` to clear `D1`, and removed `14` redundant embedded tracks.
 
 *AI tools were used to help review, verify, and edit the KiCad layout and documentation.*
