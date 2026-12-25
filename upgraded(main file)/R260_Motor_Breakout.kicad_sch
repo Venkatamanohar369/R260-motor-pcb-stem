@@ -4,6 +4,14 @@
 	(generator_version "10.0")
 	(uuid 6dd51442-af23-43c4-a1c3-5cd920b37940)
 	(paper "A4")
+	(title_block
+		(title "R260 Motor Breakout - Rev C Upgrade")
+		(date "2026-12-25")
+		(rev "C")
+		(comment 1 "25 x 30 mm 2-Layer STEM DC Motor Breakout (KiCad 10)")
+		(comment 2 "3-6 V DC | Fixed-polarity flyback diode (D1) & EMI cap (C1)")
+		(comment 3 "License: MIT | Open Hardware")
+	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x01"
 			(pin_names

@@ -36,7 +36,7 @@ See [original(old file)/README.md](<./original(old file)/README.md>) for the ful
 
 | Path | Description |
 | --- | --- |
-| [`upgraded(main file)/`](<./upgraded(main file)>) | Main **KiCad 10** project ([schematic](<./upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [PCB layout](<./upgraded(main file)/R260_Motor_Breakout.kicad_pcb>), [project file](<./upgraded(main file)/R260_Motor_Breakout.kicad_pro>)), local symbol/footprint libraries, 3D motor model, [`BOM.csv`](<./upgraded(main file)/BOM.csv>), and 2D/3D renders. |
+| [`upgraded(main file)/`](<./upgraded(main file)>) | Main **KiCad 10** project ([schematic](<./upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [schematic PDF](<./upgraded(main file)/R260_Motor_Breakout_Schematic.pdf>), [PCB layout](<./upgraded(main file)/R260_Motor_Breakout.kicad_pcb>), [project file](<./upgraded(main file)/R260_Motor_Breakout.kicad_pro>)), local symbol/footprint libraries, 3D motor model, [`BOM.csv`](<./upgraded(main file)/BOM.csv>), [`gerbers/`](<./upgraded(main file)/gerbers>), and 2D/3D renders. |
 | [`original(old file)/`](<./original(old file)/README.md>) | Hardware design notes, safety limits, photos of the **already-existing tested & working original board** ([`photos/`](<./original(old file)/original/photos>)), and KiCad renders of its `1N4148` baseline recreation ([`kicad_renders/`](<./original(old file)/original/kicad_renders>)). |
 | [`LICENSE`](./LICENSE) | MIT License governing all PCB design files, BOMs, and documentation. |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guidelines for opening the project in KiCad 10, running ERC/DRC, and submitting hardware test reports or improvements. |
@@ -58,9 +58,11 @@ See [original(old file)/README.md](<./original(old file)/README.md>) for the ful
 
 1. **Open the project:** Launch **KiCad 10** and open [`upgraded(main file)/R260_Motor_Breakout.kicad_pro`](<./upgraded(main file)/R260_Motor_Breakout.kicad_pro>).
 2. **Verify mechanical fit (recommended):** Print the PCB layout at **1:1 scale** on paper and test-fit your physical R260 motor tabs (`1.0 x 2.4 mm` slots) and breadboard header pitch (`10.16 x 25.40 mm`) before ordering.
-3. **Export manufacturing files:**
-   - **Gerbers & Drill:** `File → Fabrication Outputs → Gerbers (.gbr)` and `Generate Drill Files (.drl)`.
+3. **Manufacturing & reference files (ready to order):**
+   - **Schematic PDF:** [`upgraded(main file)/R260_Motor_Breakout_Schematic.pdf`](<./upgraded(main file)/R260_Motor_Breakout_Schematic.pdf>).
+   - **Gerbers & Drill:** Generated and ready in [`upgraded(main file)/gerbers/`](<./upgraded(main file)/gerbers>) (individual Protel Gerber layers, Excellon PTH/NPTH `.drl` files, `.gbrjob`, drill maps, plus [`R260_Motor_Breakout_Gerbers.zip`](<./upgraded(main file)/gerbers/R260_Motor_Breakout_Gerbers.zip>) ready for direct fab upload).
    - **BOM:** Provided in [`upgraded(main file)/BOM.csv`](<./upgraded(main file)/BOM.csv>).
+   - **Photos & Renders:** Original physical hardware photos in [`original(old file)/original/photos/`](<./original(old file)/original/photos>) and upgraded 2D/3D KiCad renders in [`upgraded(main file)/`](<./upgraded(main file)>).
    - **Recommended PCB specs:** 2-layer FR-4, 1.6 mm thickness, 1 oz copper minimum (2 oz recommended for higher motor stall currents), HASL or ENIG finish.
 
 ## Quick Usage & Safety Notes

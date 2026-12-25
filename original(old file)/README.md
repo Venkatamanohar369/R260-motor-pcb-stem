@@ -15,7 +15,7 @@ KiCad 10 digital recreation of an **already-existing 25 x 30 mm R260 brushed DC 
 Folders in this repository:
 - [`original/photos/`](./original/photos) — Photos of the **original board (`lower.jpeg`, `upper.jpeg`), which is printed, tested, and working well**.
 - [`original/kicad_renders/`](./original/kicad_renders) — 2D/3D renders of the KiCad baseline file recreated from the original `1N4148` board.
-- [`upgraded(main file)/`](<../upgraded(main file)>) — Upgraded KiCad 10 project built from that baseline ([schematic](<../upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [PCB](<../upgraded(main file)/R260_Motor_Breakout.kicad_pcb>), [project](<../upgraded(main file)/R260_Motor_Breakout.kicad_pro>)), custom libraries, 3D motor model, [`BOM.csv`](<../upgraded(main file)/BOM.csv>), and updated renders.
+- [`upgraded(main file)/`](<../upgraded(main file)>) — Upgraded KiCad 10 project built from that baseline ([schematic](<../upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [schematic PDF](<../upgraded(main file)/R260_Motor_Breakout_Schematic.pdf>), [PCB](<../upgraded(main file)/R260_Motor_Breakout.kicad_pcb>), [project](<../upgraded(main file)/R260_Motor_Breakout.kicad_pro>)), custom libraries, 3D motor model, [`BOM.csv`](<../upgraded(main file)/BOM.csv>), [`gerbers/`](<../upgraded(main file)/gerbers>), and updated renders.
 
 ## Design Upgrades Over the Original Board
 
