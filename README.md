@@ -8,8 +8,8 @@
 Open-hardware **KiCad 10** PCB designs **mainly built and used by kids** for hands-on STEM learning, school science projects, and 3–6 V breadboard robotics. The primary board is a compact **25 x 30 mm R260 brushed DC motor breakout** with the motor mounted upright on the back and breadboard-spaced power and support pins along the bottom edge.
 
 > **Hardware Validation Summary**
-> - **Original One (`R260_Motor_Breakout/original/`):** **Tested, printed, and working well** on physical hardware with kids' STEM builds (see real board photos in [`R260_Motor_Breakout/original/photos/`](./R260_Motor_Breakout/original/photos)).
-> - **Upgraded Revision (`upgraded(main file)/`):** Preserves the proven mechanical outline, motor cutout, and 4-pin breadboard footprint while upgrading the flyback diode (`1N4148` → `VS-10WQ045FNHM3`) and populating the `0.1µF` EMI capacitor (`C1`). Passes KiCad 10 ERC and DRC (0 errors, 0 warnings); **upgraded revision is not yet fabricated or tested on hardware.**
+> - **Original Existing Board (`R260_Motor_Breakout/original/`):** An **already-existing physical PCB** that is **tested, printed, and working well** on kids' STEM builds (see real board photos in [`R260_Motor_Breakout/original/photos/`](./R260_Motor_Breakout/original/photos)), recreated in KiCad on PC as our digital baseline ([`kicad_renders/`](./R260_Motor_Breakout/original/kicad_renders)).
+> - **Upgraded Revision (`upgraded(main file)/`):** An upgrade built directly from that KiCad design file — preserving the proven mechanical outline, motor cutout, and 4-pin breadboard footprint while upgrading the flyback diode (`1N4148` → `VS-10WQ045FNHM3`) and populating the `0.1µF` EMI capacitor (`C1`). Passes KiCad 10 ERC and DRC (0 errors, 0 warnings); **upgraded revision is not yet fabricated or tested on hardware.**
 
 | Top View (3D Render) | Motor Side View (3D Render) |
 | :---: | :---: |
@@ -37,7 +37,7 @@ See [R260_Motor_Breakout/README.md](./R260_Motor_Breakout/README.md) for the ful
 | Path | Description |
 | --- | --- |
 | [`upgraded(main file)/`](<./upgraded(main file)>) | Main **KiCad 10** project ([schematic](<./upgraded(main file)/R260_Motor_Breakout.kicad_sch>), [PCB layout](<./upgraded(main file)/R260_Motor_Breakout.kicad_pcb>), [project file](<./upgraded(main file)/R260_Motor_Breakout.kicad_pro>)), local symbol/footprint libraries, 3D motor model, [`BOM.csv`](<./upgraded(main file)/BOM.csv>), and 2D/3D renders. |
-| [`R260_Motor_Breakout/`](./R260_Motor_Breakout/README.md) | Hardware design notes, safety limits, photos of the **tested & working original board** ([`photos/`](./R260_Motor_Breakout/original/photos)), and KiCad renders of the original `1N4148` baseline ([`kicad_renders/`](./R260_Motor_Breakout/original/kicad_renders)). |
+| [`R260_Motor_Breakout/`](./R260_Motor_Breakout/README.md) | Hardware design notes, safety limits, photos of the **already-existing tested & working original board** ([`photos/`](./R260_Motor_Breakout/original/photos)), and KiCad renders of its `1N4148` baseline recreation ([`kicad_renders/`](./R260_Motor_Breakout/original/kicad_renders)). |
 | [`LICENSE`](./LICENSE) | MIT License governing all PCB design files, BOMs, and documentation. |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guidelines for opening the project in KiCad 10, running ERC/DRC, and submitting hardware test reports or improvements. |
 
