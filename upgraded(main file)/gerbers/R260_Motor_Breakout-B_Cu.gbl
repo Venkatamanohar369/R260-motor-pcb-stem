@@ -1,0 +1,47 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.9*%
+%TF.CreationDate,2026-12-25T15:32:03+05:30*%
+%TF.ProjectId,R260_Motor_Breakout,52323630-5f4d-46f7-946f-725f42726561,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Copper,L2,Bot*%
+%TF.FilePolarity,Positive*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.9) date 2026-12-25 15:32:03*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%TA.AperFunction,ComponentPad*%
+%ADD10R,1.700000X1.700000*%
+%TD*%
+%TA.AperFunction,ComponentPad*%
+%ADD11C,6.000000*%
+%TD*%
+G04 APERTURE END LIST*
+D10*
+%TO.P,J2,1*%
+%TO.N,/PS-*%
+X17580000Y-3050000D03*
+%TD*%
+%TO.P,J3,1*%
+%TO.N,unconnected-(J3-Pin_1-Pad1)*%
+X7420000Y-28450000D03*
+%TD*%
+D11*
+%TO.P,M1,1*%
+%TO.N,/PS+*%
+X3500000Y-15000000D03*
+%TO.P,M1,2*%
+%TO.N,/PS-*%
+X21500000Y-15000000D03*
+%TD*%
+D10*
+%TO.P,J1,1*%
+%TO.N,/PS+*%
+X7420000Y-3050000D03*
+%TD*%
+%TO.P,J4,1*%
+%TO.N,unconnected-(J4-Pin_1-Pad1)*%
+X17580000Y-28450000D03*
+%TD*%
+M02*
