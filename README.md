@@ -1,4 +1,4 @@
-# DIY STEM Kit PCBs — R260 Brushed DC Motor Breakout (KiCad 10)
+# R260-motor-pcb-stem — R260 Brushed DC Motor Breakout (KiCad 10)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![KiCad](https://img.shields.io/badge/KiCad-10.0-314CB0.svg)](https://www.kicad.org/)
