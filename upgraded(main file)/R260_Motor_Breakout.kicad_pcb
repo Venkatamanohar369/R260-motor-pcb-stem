@@ -1628,7 +1628,7 @@
 			)
 		)
 	)
-	(gr_text "0.1uF"
+	(gr_text "0.1µF"
 		(at 12.5 4.5 0)
 		(layer "F.SilkS")
 		(uuid "4bd2f514-6a10-4966-863c-f80cda29ca4a")
