@@ -1,6 +1,6 @@
 # Component Connections & Suggestions (`R260_Motor_Breakout`)
 
-Simple pin-to-pin connection reference and practical suggestions for the **upgraded KiCad 10** board in [`upgraded(main file)/`](<./upgraded(main file)>).
+Simple pin-to-pin connection reference and practical suggestions for the **upgraded KiCad 10** board in [`upgraded/`](./upgraded).
 
 > **Board Overview:** `25 x 30 mm`, 2-layer PCB (`F.Cu` split copper pours, no separate tracks).  
 > **Status:** Passes KiCad 10 ERC/DRC (0 errors, 0 warnings); not yet fabricated or tested on hardware.
@@ -52,7 +52,7 @@ Simple pin-to-pin connection reference and practical suggestions for the **upgra
 ### Safety & Usage
 - **Fixed polarity only (with `D1` installed):** Reversing `+` and `-` or using an H-bridge will short the supply through `D1`. Leave `D1` unpopulated (DNP) if you need bidirectional/H-bridge drive.
 - **Add a bulk cap for microcontroller projects:** `C1` (`0.1µF`) filters brush noise; adding a `100–470 µF` electrolytic cap on the breadboard rails helps stop Arduino/ESP32 brownouts at motor startup.
-- **Color-code headers for kids:** Use a red `1x1` header on `J1` (`PS+`) and black on `J2` (`PS-`) so polarity is obvious at a glance.
+- **Color-code headers:** Use a red `1x1` header on `J1` (`PS+`) and black on `J2` (`PS-`) so polarity is obvious at a glance.
 
 ### For the Next PCB Revision
 - **Add `+` / `-` on the back silkscreen (`B.SilkS`):** When plugged into a breadboard, the front silkscreen faces down and is hidden. Back-side labels make polarity visible from the top.
