@@ -1,6 +1,41 @@
+<div align="center">
+
 # R260 Brushed DC Motor Breakout (KiCad 10)
 
-Compact `25 × 30 mm`, 2-layer KiCad 10 breakout PCB for an R260 cylindrical brushed DC motor (`3–6 V DC`), with the motor mounted vertically on the back and four bottom pins arranged for a solderless breadboard.
+**Compact `25 × 30 mm`, 2-layer KiCad 10 breakout PCB for an R260 cylindrical brushed DC motor (`3–6 V DC`), with the motor mounted vertically on the back and four bottom pins arranged for a solderless breadboard.**
+
+<p>
+  <a href="https://github.com/Venkatamanohar369/R260-motor-pcb-stem/stargazers"><img src="https://img.shields.io/github/stars/Venkatamanohar369/R260-motor-pcb-stem?style=flat&amp;color=gold" alt="GitHub Stars" /></a>
+  <a href="https://github.com/Venkatamanohar369/R260-motor-pcb-stem/network/members"><img src="https://img.shields.io/github/forks/Venkatamanohar369/R260-motor-pcb-stem?style=flat" alt="GitHub Forks" /></a>
+  <a href="https://github.com/Venkatamanohar369/R260-motor-pcb-stem/issues"><img src="https://img.shields.io/github/issues/Venkatamanohar369/R260-motor-pcb-stem" alt="Open Issues" /></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/KiCad_10-2_Layer_FR--4-314CB0?logo=kicad&amp;logoColor=white" alt="KiCad 10 2-Layer FR-4" />
+  <img src="https://img.shields.io/badge/Motor-R260_Brushed_DC_(3--6V)-EA580C" alt="R260 Brushed DC 3-6V" />
+  <img src="https://img.shields.io/badge/Protection-VS--10WQ045FNHM3_10A-2563EB" alt="10A Schottky Flyback Diode" />
+  <img src="https://img.shields.io/badge/Original-Tested_%26_Working-16A34A" alt="Original Tested and Working" />
+  <img src="https://img.shields.io/badge/Upgraded-ERC%2FDRC_Clean_(Untested)-F59E0B" alt="Upgraded ERC/DRC Clean" />
+</p>
+
+<p>
+  <a href="./original"><strong>Original Board</strong></a> ·
+  <a href="./upgraded"><strong>Upgraded Revision</strong></a> ·
+  <a href="#original-vs-upgraded"><strong>Comparison</strong></a> ·
+  <a href="#key-specifications-upgraded"><strong>Specifications</strong></a> ·
+  <a href="#safety--design-limits"><strong>Safety Limits</strong></a> ·
+  <a href="#project-layout"><strong>Project Layout</strong></a> ·
+  <a href="./CONNECTIONS.md"><strong>Connections</strong></a>
+</p>
+
+<img src="./upgraded/R260_Motor_Breakout_F.Cu_top_3d_view.png" alt="Upgraded R260 motor breakout top 3D PCB render" width="640" />
+
+<br />
+<sub><em>Upgraded 2-layer R260 motor breakout render (<code>25 × 30 mm</code>) — <code>VS-10WQ045FNHM3</code> Schottky clamp &amp; <code>0.1 µF</code> EMI filter, unfabricated design.</em></sub>
+
+</div>
+
+---
 
 ## Credits
 Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded revision built with AI assistance.
@@ -8,8 +43,6 @@ Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded r
 > **Status:**
 > - **Original ([`original/`](./original)):** Already-existing physical PCB — **printed, tested, and working well** (photos in [`original/photos/`](./original/photos), KiCad baseline renders in [`original/kicad_renders/`](./original/kicad_renders)).
 > - **Upgraded ([`upgraded/`](./upgraded)):** Built directly from that KiCad baseline design (`1N4148` in KiCad baseline recreation → `VS-10WQ045FNHM3`, unpopulated `C1` in KiCad baseline recreation → `0.1 µF` populated, shifted `J1`–`J4`, thermal reliefs). Passes KiCad 10 ERC and DRC (with schematic parity); **not yet fabricated or tested on hardware.**
-
-![Upgraded R260 motor breakout top 3D PCB render](./upgraded/R260_Motor_Breakout_F.Cu_top_3d_view.png)
 
 ## Original vs. Upgraded
 
@@ -28,7 +61,7 @@ Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded r
 ## Safety & Design Limits
 - **Reverse polarity / H-bridge shorts `D1`:** `D1` sits reverse-biased across `PS+`/`PS-` for unidirectional clamping. Reversing supply polarity or using a reversing H-bridge shorts `D1` (omit `D1` / mark DNP for bidirectional control).
 - **Breadboard current limit (`~2 A`):** Standard solderless breadboard spring contacts are rated around `2 A`. Motor stall current is not yet measured; do not draw stall current through breadboard rows or MCU GPIO pins.
-- **Unverified mechanical fit:** `~20 mm` OD, `~37–38 mm` length, `10.16 × 25.40 mm` header grid, and `1.0 × 2.4 mm` motor tab slots are provisional—verify with a `1:1` paper printout and physical hardware before fabrication.
+- **Unverified mechanical fit:** `~20 mm` OD, `~37–38 mm` length, `10.16 × 25.40 mm` header grid, and `1.0 × 2.4 mm` motor tab slots are provisional—verify with a `1:1` printout and physical hardware before fabrication.
 
 ## Project Layout
 
