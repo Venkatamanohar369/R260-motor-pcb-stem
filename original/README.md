@@ -1,6 +1,6 @@
 # R260 Motor Breakout — Original Hardware & Upgrade Notes
 
-KiCad 10 recreation of an **already-existing `25 × 30 mm` R260 brushed DC motor breakout board** and its power/EMI upgrade for `3–6 V` breadboard prototyping. The KiCad files were redrawn on PC to match the existing original board, and [`upgraded/`](../upgraded) is an upgrade of that design. The cylindrical R260 motor mounts vertically on the back of the board so the four bottom pins drop straight into a solderless breadboard without loose wires.
+KiCad 10 baseline recreation of an **already-existing `25 × 30 mm` R260 brushed DC motor breakout board**, plus its power/EMI and breadboard-grid upgrade in [`upgraded/`](../upgraded). The KiCad baseline files were redrawn on PC to approximate the existing original board, and [`upgraded/`](../upgraded) is an upgrade of that design. The cylindrical R260 motor mounts vertically on the back of the board with four bottom pins: the KiCad baseline uses a `9.00 × 25.40 mm` header spacing (off-grid; does not fit a `2.54 mm` solderless breadboard directly), while the upgraded revision updates the header grid to `10.16 × 25.40 mm` so the pins drop straight into a solderless breadboard.
 
 Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded revision built with AI assistance.
 
@@ -15,17 +15,18 @@ Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded r
 | ![Original R260 motor breakout PCB front](./photos/lower.jpeg) | ![Original R260 motor breakout PCB with cylindrical R260 motor mounted on the rear](./photos/upper.jpeg) | ![Upgraded R260 motor breakout F.Cu and F.Silkscreen 2D layout render](../upgraded/R260_Motor_Breakout_F.Cu_combined_top_2d_view.png) |
 
 Directories:
-- [`photos/`](./photos) — Photos of the **original board (`lower.jpeg`, `upper.jpeg`), which is printed, tested, and working well**.
-- [`kicad_renders/`](./kicad_renders) — 2D/3D renders of the KiCad baseline recreation (`1N4148`, unpopulated `C1`; not verified as original physical parts).
+- [`photos/`](./photos) — Photos of the **original board (`lower.jpeg`, `upper.jpeg`), which is printed, tested, and working well** (shows a leaded axial `1N4148` diode on `D1` and unpopulated `0.1uF` pads on `C1`).
+- [`kicad_renders/`](./kicad_renders) — 2D/3D renders of the KiCad baseline recreation (models `D1` as `MiniMELF`, `C1` as unpopulated `0805`, and `J1`–`J4` on a `9.00 × 25.40 mm` grid).
 - [`../upgraded/`](../upgraded) — Upgraded KiCad 10 project built from that baseline ([schematic](../upgraded/R260_Motor_Breakout.kicad_sch), [schematic PDF](../upgraded/R260_Motor_Breakout_Schematic.pdf), [PCB](../upgraded/R260_Motor_Breakout.kicad_pcb), [project](../upgraded/R260_Motor_Breakout.kicad_pro)), custom libraries, 3D motor model, [`BOM.csv`](../upgraded/BOM.csv), [`gerbers/`](../upgraded/gerbers), and updated renders.
 
 ## Design Upgrades Over the Original Board
 
-Keeping the original `25 × 30 mm` outline, `8.0 mm` central cutout, `6.0 mm` motor pads at `18.0 mm` pitch, and 4-pin bottom footprint:
+Keeping the original `25 × 30 mm` outline, `8.0 mm` central cutout, and `6.0 mm` motor pads at `18.0 mm` pitch:
 
-1. **Higher-rated flyback diode (`1N4148` in KiCad baseline recreation → `VS-10WQ045FNHM3`):** Replaced the small-signal `1N4148` (`about 150 mA` average rectified per datasheet; part of the KiCad baseline recreation, not verified on the physical board) with a Vishay `10 A / 45 V` DPAK Schottky rectifier (`Pins 1, 3` Anode → `PS-`; `Pins 2, 4` Cathode tab, marked `K` on silkscreen → `PS+`) so motor inductive spikes do not overstress the clamp diode.
-2. **Populated brush-noise capacitor (`C1`, `0.1 µF` `0805` X7R, `50 V`):** Added a KEMET `C0805C104K5RACTU` capacitor across `PS+` and `PS-` (unpopulated in the KiCad baseline recreation; not verified on the physical board) to filter high-frequency commutator noise.
-3. **Thermal reliefs & copper cleanup:** Added `0.5 mm`-gap thermal reliefs on headers `J1`–`J4` and capacitor `C1` for easier hand soldering while keeping solid copper pours on motor pads `M1` and diode `D1` for current and heat spreading. Shifted `J1`–`J4` down `0.75 mm` to clear the DPAK package and removed `14` redundant tracks embedded inside the copper zones.
+1. **Higher-rated flyback diode (`1N4148` → `VS-10WQ045FNHM3`):** Replaced the small-signal `1N4148` (a leaded axial `1N4148` on the physical board in [`photos/lower.jpeg`](./photos/lower.jpeg), modeled as `MiniMELF` at `about 150 mA` average rectified in the KiCad baseline recreation) with a Vishay `10 A / 45 V` DPAK Schottky rectifier (`Pins 1, 3` Anode → `PS-`; `Pins 2, 4` Cathode tab, marked `K` on silkscreen → `PS+`) so motor inductive spikes do not overstress the clamp diode.
+2. **Populated brush-noise capacitor (`C1`, `0.1 µF` `0805` X7R, `50 V`):** Added a KEMET `C0805C104K5RACTU` capacitor across `PS+` and `PS-` (unpopulated in both [`photos/lower.jpeg`](./photos/lower.jpeg) and the KiCad baseline recreation, which modeled `C1` pads as `0805`) to filter high-frequency commutator noise.
+3. **Breadboard-compatible header grid (`9.00 × 25.40 mm` → `10.16 × 25.40 mm`):** Re-spaced `J1`–`J4` horizontally from the off-grid `9.00 mm` baseline pitch to `10.16 mm` (`4 × 2.54 mm`) and shifted all four headers down `0.75 mm` in `Y` to clear the DPAK package while keeping the `25.40 mm` (`10 × 2.54 mm`) vertical pitch.
+4. **Thermal reliefs & copper cleanup:** Added `0.5 mm`-gap thermal reliefs on headers `J1`–`J4` and capacitor `C1` for easier hand soldering while keeping solid copper pours on motor pads `M1` and diode `D1` for current and heat spreading, and removed `14` redundant tracks embedded inside the copper zones.
 
 ## Bill of Materials
 
