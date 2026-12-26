@@ -45,7 +45,7 @@
     (size 2.38 1.5)
     (layers "F.Cu" "F.Mask" "F.Paste")
     (roundrect_rratio 0.2)
-    (zone_connect 2)
+    (zone_connect 1)
     (uuid "003a00b2-851f-490c-9b5a-7211d78969c4")
   )
 
@@ -54,7 +54,7 @@
     (size 2.38 1.5)
     (layers "F.Cu" "F.Mask" "F.Paste")
     (roundrect_rratio 0.2)
-    (zone_connect 2)
+    (zone_connect 1)
     (uuid "04e76c56-d914-457a-a635-85317f134a0a")
   )
 
