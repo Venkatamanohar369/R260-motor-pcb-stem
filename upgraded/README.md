@@ -5,7 +5,7 @@ Main **KiCad 10** project for the upgraded `25 × 30 mm`, 2-layer **R260 brushed
 Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded revision built with AI assistance.
 
 > **Status Overview**
-> - **KiCad 10 ERC & DRC:** Passes `0` errors, `0` warnings (with schematic parity; some default KiCad checks ignored in [`.kicad_pro`](./R260_Motor_Breakout.kicad_pro)).
+> - **KiCad 10 ERC & DRC:** Passes `0` errors, `0` warnings (with schematic parity, tightened `0.20 mm` copper / `0.15 mm` silkscreen clearance rules, and courtyard checks enabled in [`.kicad_pro`](./R260_Motor_Breakout.kicad_pro)).
 > - **Hardware Status:** **Not yet fabricated or tested on physical hardware** — mechanical fit and motor stall current remain unverified pending a `1:1` printout and hardware test.
 
 ---
@@ -28,8 +28,8 @@ Preserving the `25 × 30 mm` outline, `8.0 mm` central cutout, and `6.0 mm` moto
 
 1. **10 A Schottky flyback diode (`D1`):** Replaced the `1N4148` (leaded axial in [`../original/photos/lower.jpeg`](../original/photos/lower.jpeg), `MiniMELF` at `about 150 mA` $I_{F(AV)}$ in the KiCad baseline) with a Vishay [`VS-10WQ045FNHM3`](https://www.vishay.com/docs/94737/vs10wq045f.pdf) (`10 A, 45 V` DPAK TO-252AA; Pins `1, 3` Anode → `PS-`, Pins `2, 4` Cathode tab `K` → `PS+`).
 2. **Populated brush-noise capacitor (`C1`):** Populated KEMET `C0805C104K5RACTU` (`0.1 µF, 50 V, 0805` X7R) across `PS+` and `PS-` (unpopulated in the original photo and KiCad baseline).
-3. **Breadboard-compatible header grid (`9.00 × 25.40 mm` → `10.16 × 25.40 mm`):** Re-spaced `J1`–`J4` horizontally from the off-grid `9.00 mm` baseline pitch to `10.16 mm` (`4 × 2.54 mm`) and shifted them `0.75 mm` down in `Y` to clear `D1`, keeping the `25.40 mm` (`10 × 2.54 mm`) vertical pitch.
-4. **Thermal reliefs & pour cleanup:** Added `0.5 mm`-gap thermal reliefs on `J1`–`J4` and `C1` while keeping solid copper pours on `M1` and `D1`, and removed `14` redundant tracks inside the `F.Cu` zones.
+3. **Breadboard-compatible header grid (`9.00 × 25.40 mm` → `10.16 × 25.40 mm`):** Re-spaced `J1`–`J4` horizontally from the off-grid `9.00 mm` baseline pitch to `10.16 mm` (`4 × 2.54 mm`) and shifted them `0.50 mm` down in `Y` so `D1` clears both `M1` and `J3` while keeping all courtyards inside the `25 × 30 mm` outline and preserving the `25.40 mm` (`10 × 2.54 mm`) vertical pitch.
+4. **Thermal reliefs, silkscreen & pour cleanup:** Added `0.5 mm`-gap thermal reliefs on `J1`–`J4`, `C1`, and `D1` anode pads `1` and `3` while keeping solid copper pours on `M1` and `D1` cathode tab `4`; added back-side (`B.SilkS`) polarity labels (`PS+`, `PS-`, `+`, `-`) visible when plugged into a breadboard plus `F.SilkS` refdes (`J1`–`J4`, `C1`, `D1`); and removed `14` redundant tracks inside the `F.Cu` zones.
 
 ---
 
@@ -61,10 +61,9 @@ See [`BOM.csv`](./BOM.csv) for full fields:
 
 ---
 
-## Safety Limits & Known Issues (Not Yet Fixed)
+## Safety Limits & Remaining Hardware Checks
 
 - **Fixed polarity only (with `D1` populated):** `D1` is reverse-biased across `PS+`/`PS-`. Reversing supply polarity or using an H-bridge shorts the supply through `D1` (omit `D1` / mark DNP for bidirectional control).
-- **No back-side polarity marks (`B.SilkS` is empty):** All `+` / `−` and `PS+` / `PS−` labels are on `F.SilkS`, which faces down and is hidden when plugged into a breadboard.
-- **Mandatory assembly order (`C1`/`D1` → `J1`–`J4` → `M1`):** `J1`–`J4` pads on `B.Cu` sit `1.10–2.60 mm` outside a `~20 mm` motor housing, so `M1` blocks iron access to `J1`–`J4` once mounted. Solder `C1` and `D1` on `F.Cu` first (note `D1` pins `1, 3` use solid copper pours), then `J1`–`J4` on `B.Cu`, then `M1`.
-- **`D1` height & breadboard seating:** `VS-10WQ045FNHM3` height is `2.18–2.39 mm` (`~2.5 mm` with solder), nearly flush with standard `2.54 mm` header standoffs (`~2.54 mm`). Trim protruding `M1` tabs `< 2.0 mm` on `F.Cu`, and check `D1` vs. `J3` clearance (`0.81 mm` from Tab copper / `0.93 mm` from body; `J3`/`J4` courtyards extend `0.22 mm` past the `30.00 mm` bottom edge).
+- **Mandatory assembly order (`C1`/`D1` → `J1`–`J4` → `M1`):** `J1`–`J4` pads on `B.Cu` sit `1.35–2.35 mm` outside a `~20 mm` motor housing, so `M1` blocks iron access to `J1`–`J4` once mounted. Solder `C1` and `D1` on `F.Cu` first, then `J1`–`J4` on `B.Cu`, then `M1`.
+- **`D1` height & breadboard seating:** `VS-10WQ045FNHM3` height is `2.18–2.39 mm` (`~2.5 mm` with solder), nearly flush with standard `2.54 mm` header standoffs (`~2.54 mm`). Trim protruding `M1` tabs `< 2.0 mm` on `F.Cu` and verify seating on a physical breadboard.
 - **Unverified motor fit & stall current:** Confirm `~20 mm` motor OD, `8.0 mm` central cutout, `18.0 mm` pitch, and `1.0 × 2.4 mm` slots with a `1:1` printout, and measure motor stall current against the `~2 A` breadboard contact rating before continuous use.
