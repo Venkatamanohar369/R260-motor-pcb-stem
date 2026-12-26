@@ -75,7 +75,7 @@ Original board design: EdgeFX. Redrawn in KiCad by Venkata Manohar G. Upgraded r
 
 | Path | Contents |
 |---|---|
-| [`upgraded/`](./upgraded) | Main **KiCad 10** project ([`.kicad_pro`](./upgraded/R260_Motor_Breakout.kicad_pro), [schematic](./upgraded/R260_Motor_Breakout.kicad_sch), [schematic PDF](./upgraded/R260_Motor_Breakout_Schematic.pdf), [PCB](./upgraded/R260_Motor_Breakout.kicad_pcb)), libraries, [`BOM.csv`](./upgraded/BOM.csv), [`gerbers/`](./upgraded/gerbers) ([zip](./upgraded/gerbers/R260_Motor_Breakout_Gerbers.zip)), and renders. |
+| [`upgraded/`](./upgraded) | Main **KiCad 10** project ([`upgraded/README.md`](./upgraded/README.md), [`.kicad_pro`](./upgraded/R260_Motor_Breakout.kicad_pro), [schematic](./upgraded/R260_Motor_Breakout.kicad_sch), [schematic PDF](./upgraded/R260_Motor_Breakout_Schematic.pdf), [PCB](./upgraded/R260_Motor_Breakout.kicad_pcb)), libraries, [`BOM.csv`](./upgraded/BOM.csv), [`gerbers/`](./upgraded/gerbers) ([zip](./upgraded/gerbers/R260_Motor_Breakout_Gerbers.zip)), and renders. |
 | [`original/`](./original) | Original vs. upgraded engineering notes ([`original/README.md`](./original/README.md)), hardware photos ([`original/photos/`](./original/photos)), and KiCad baseline renders ([`original/kicad_renders/`](./original/kicad_renders)). |
 | [`CONNECTIONS.md`](./CONNECTIONS.md) | Pin-to-pin net table, coordinates, and assembly notes for [`upgraded/`](./upgraded). |
 
