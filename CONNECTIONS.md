@@ -46,7 +46,7 @@ Simple pin-to-pin connection reference and practical suggestions for the **upgra
 
 ### Before Ordering / Assembling
 - **Do a 1:1 paper print fit check:** Verify the `1.0 × 2.4 mm` motor tab slots (`18.0 mm` apart), `8.0 mm` center hole, and `10.16 × 25.40 mm` header spacing against your physical motor and breadboard.
-- **Check `D1` vs. `J3` clearance:** `D1` sits `~0.56 mm` from `J3`'s plastic header base—make sure `J3` doesn't bump `D1` during soldering.
+- **Check `D1` vs. `J3` clearance & assembly order:** `D1` Tab copper (`Pad 4`) sits `0.81 mm` (`0.93 mm` package body) from `J3`'s plastic header base—solder `C1`/`D1` first, then `J1`–`J4` on `B.Cu`, and mount `M1` last (the motor housing blocks iron access to `J1`–`J4` once installed). Also trim `M1` tabs `< 2.0 mm` on `F.Cu` and check breadboard seating clearance under `D1` (`2.18–2.39 mm` height vs. `~2.54 mm` header standoffs).
 - **Measure motor stall current:** Standard breadboard pins handle `~2 A` max. If your motor stalls above `2 A`, avoid running heavy stall current through breadboard spring rows or MCU pins.
 
 ### Safety & Usage
@@ -55,7 +55,7 @@ Simple pin-to-pin connection reference and practical suggestions for the **upgra
 - **Color-code headers:** Use a red `1x1` header on `J1` (`PS+`) and black on `J2` (`PS-`) so polarity is obvious at a glance.
 
 ### For the Next PCB Revision
-- **Add `+` / `-` on the back silkscreen (`B.SilkS`):** When plugged into a breadboard, the front silkscreen faces down and is hidden. Back-side labels make polarity visible from the top.
+- **Add `+` / `-` on the back silkscreen (`B.SilkS`):** Currently `B.SilkS` is empty; when plugged into a breadboard, the front silkscreen faces down and is hidden, so no polarity marks are visible from the top.
 - **Add `C1` and `D1` refdes on `F.SilkS`:** Right now only `0.1µF`, `10WQ045`, and `K` are printed on the front silkscreen.
 - **Use thermal reliefs on `D1` pins `1` and `3`:** Solid copper pours on `D1` act like a heatsink during hand soldering; thermal spokes on the anode leads make DIY assembly easier.
 - **Consider `2 oz` copper (or a `B.Cu` pour):** Improves current handling and reduces voltage drop at `3–6 V`. (If adding a `B.Cu` pour, keep a copper keepout under the metal motor housing to prevent shorts.)
