@@ -5,15 +5,7 @@
 **Compact `25 × 30 mm`, 2-layer KiCad 10 breakout PCB for an R260 cylindrical brushed DC motor (`3–6 V DC`), with the motor mounted vertically on the back and four bottom pins arranged on a `10.16 × 25.40 mm` grid (upgraded revision) for a solderless breadboard.**
 
 <p>
-  <a href="https://github.com/Venkatamanohar369/R260-motor-pcb-stem/stargazers"><img src="https://img.shields.io/github/stars/Venkatamanohar369/R260-motor-pcb-stem?style=flat&amp;color=gold" alt="GitHub Stars" /></a>
-  <a href="https://github.com/Venkatamanohar369/R260-motor-pcb-stem/network/members"><img src="https://img.shields.io/github/forks/Venkatamanohar369/R260-motor-pcb-stem?style=flat" alt="GitHub Forks" /></a>
-  <a href="https://github.com/Venkatamanohar369/R260-motor-pcb-stem/issues"><img src="https://img.shields.io/github/issues/Venkatamanohar369/R260-motor-pcb-stem" alt="Open Issues" /></a>
-</p>
-
-<p>
   <img src="https://img.shields.io/badge/KiCad_10-2_Layer_FR--4-314CB0?logo=kicad&amp;logoColor=white" alt="KiCad 10 2-Layer FR-4" />
-  <img src="https://img.shields.io/badge/Motor-R260_Brushed_DC_(3--6V)-EA580C" alt="R260 Brushed DC 3-6V" />
-  <img src="https://img.shields.io/badge/Protection-VS--10WQ045FNHM3_10A-2563EB" alt="10A Schottky Flyback Diode" />
   <img src="https://img.shields.io/badge/Original-Tested_%26_Working-16A34A" alt="Original Tested and Working" />
   <img src="https://img.shields.io/badge/Upgraded-ERC%2FDRC_Clean_(Untested)-F59E0B" alt="Upgraded ERC/DRC Clean" />
 </p>
