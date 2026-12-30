@@ -1,6 +1,8 @@
-# R260 Motor Breakout — Upgraded Revision (`Rev C`, KiCad 10)
+# R260 Motor Breakout — Upgraded Revision (`Rev C`, KiCad 10 Archive)
 
-Main **KiCad 10** project for the upgraded `25 × 30 mm`, 2-layer **R260 brushed DC motor (`3–6 V DC`)** breakout board, built from the [`../original/`](../original) baseline recreation. The cylindrical R260 motor mounts vertically on the back (`B.Cu`), while the four bottom header pins (`10.16 × 25.40 mm` grid) plug straight into a standard `2.54 mm` solderless breadboard.
+> **Archived Previous Work:** Active development has shifted to **Altium Designer** at the repository root ([`../../upgraded/`](../../upgraded) and [`../../original/`](../../original)). See [`../README.md`](../README.md) for the KiCad 10 archive overview.
+
+Archived **KiCad 10** project for the upgraded `25 × 30 mm`, 2-layer **R260 brushed DC motor (`3–6 V DC`)** breakout board, built from the [`../original/`](../original) baseline recreation. The cylindrical R260 motor mounts vertically on the back (`B.Cu`), while the four bottom header pins (`10.16 × 25.40 mm` grid) plug straight into a standard `2.54 mm` solderless breadboard.
 
 Original board design: EdgeFX. Redrawn and upgraded in KiCad by Venkata Manohar G. (90% work done by the user; 10% AI used for calculations, improvements, and suggestions).
 
@@ -26,7 +28,7 @@ Original board design: EdgeFX. Redrawn and upgraded in KiCad by Venkata Manohar 
 
 Preserving the `25 × 30 mm` outline, `8.0 mm` central cutout, and `6.0 mm` motor pads at `18.0 mm` pitch:
 
-1. **10 A Schottky flyback diode (`D1`):** Replaced the `1N4148` (leaded axial in [`../original/photos/lower.jpeg`](../original/photos/lower.jpeg), `MiniMELF` at `about 150 mA` $I_{F(AV)}$ in the KiCad baseline) with a Vishay [`VS-10WQ045FNHM3`](https://www.vishay.com/docs/94737/vs10wq045f.pdf) (`10 A, 45 V` DPAK TO-252AA; Pins `1, 3` Anode → `PS-`, Pins `2, 4` Cathode tab `K` → `PS+`).
+1. **10 A Schottky flyback diode (`D1`):** Replaced the `1N4148` (leaded axial in [`../../original/photos/lower.jpeg`](../../original/photos/lower.jpeg), `MiniMELF` at `about 150 mA` $I_{F(AV)}$ in the KiCad baseline) with a Vishay [`VS-10WQ045FNHM3`](https://www.vishay.com/docs/94737/vs10wq045f.pdf) (`10 A, 45 V` DPAK TO-252AA; Pins `1, 3` Anode → `PS-`, Pins `2, 4` Cathode tab `K` → `PS+`).
 2. **Populated brush-noise capacitor (`C1`):** Populated KEMET `C0805C104K5RACTU` (`0.1 µF, 50 V, 0805` X7R) across `PS+` and `PS-` (unpopulated in the original photo and KiCad baseline).
 3. **Breadboard-compatible header grid (`9.00 × 25.40 mm` → `10.16 × 25.40 mm`):** Re-spaced `J1`–`J4` horizontally from the off-grid `9.00 mm` baseline pitch to `10.16 mm` (`4 × 2.54 mm`) and shifted them `0.50 mm` down in `Y` so `D1` clears both `M1` and `J3` while keeping all courtyards inside the `25 × 30 mm` outline and preserving the `25.40 mm` (`10 × 2.54 mm`) vertical pitch.
 4. **Thermal reliefs, silkscreen & pour cleanup:** Added `0.5 mm`-gap thermal reliefs on `J1`–`J4`, `C1`, and `D1` anode pads `1` and `3` while keeping solid copper pours on `M1` and `D1` cathode tab `4`; added back-side (`B.SilkS`) polarity labels (`PS+`, `PS-`, `+`, `-`) visible when plugged into a breadboard plus `F.SilkS` refdes (`J1`–`J4`, `C1`, `D1`); and removed `14` redundant tracks inside the `F.Cu` zones.

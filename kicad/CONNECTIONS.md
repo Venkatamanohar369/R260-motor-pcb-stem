@@ -1,6 +1,8 @@
-# Component Connections & Suggestions (`R260_Motor_Breakout`)
+# Component Connections & Suggestions (`R260_Motor_Breakout` — KiCad 10 Archive)
 
-Simple pin-to-pin connection reference and practical suggestions for the **upgraded KiCad 10** board in [`upgraded/`](./upgraded).
+> **Archived Previous Work:** Applies to the archived **KiCad 10** `Rev C` board in [`upgraded/`](./upgraded). Active development has shifted to **Altium Designer** at the repository root ([`../`](../)).
+
+Simple pin-to-pin connection reference and practical suggestions for the **archived upgraded KiCad 10** board in [`upgraded/`](./upgraded).
 
 > **Board Overview:** `25 x 30 mm`, 2-layer PCB (`F.Cu` split copper pours, no separate tracks).  
 > **Status:** Passes KiCad 10 ERC/DRC (0 errors, 0 warnings); not yet fabricated or tested on hardware.
