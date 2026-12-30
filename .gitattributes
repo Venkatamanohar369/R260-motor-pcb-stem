@@ -1,6 +1,14 @@
 # Auto-detect text files and normalize line endings
 * text=auto eol=lf
 
+# Altium Designer design files and libraries
+*.PcbDoc binary
+*.PcbLib binary
+*.SchDoc binary
+*.SchLib binary
+*.PrjPcb text eol=crlf
+*.PrjPcbStructure text eol=crlf
+
 # KiCad design files and libraries
 *.kicad_pcb text eol=lf
 *.kicad_pro text eol=lf
