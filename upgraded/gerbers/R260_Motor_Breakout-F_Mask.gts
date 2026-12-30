@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.9*%
-%TF.CreationDate,2026-12-26T18:43:31+05:30*%
-%TF.ProjectId,R260_Motor_Breakout,52323630-5f4d-46f7-946f-725f42726561,rev?*%
+%TF.CreationDate,2026-12-30T11:05:23+05:30*%
+%TF.ProjectId,R260_Motor_Breakout,52323630-5f4d-46f7-946f-725f42726561,C*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.9) date 2026-12-26 18:43:31*
+G04 Created by KiCad (PCBNEW 10.0.9) date 2026-12-30 11:05:23*
 %MOMM*%
 %LPD*%
 G01*

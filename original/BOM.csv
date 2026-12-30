@@ -1,0 +1,8 @@
+Designator,Quantity,Value,Footprint,Manufacturer,MPN,Datasheet,Notes
+C1,1,100nF,Capacitor_SMD:C_0805_2012Metric,Unconfirmed,Unconfirmed,,"0.1uF (100nF) pads unpopulated on physical board; 0805 modeled provisionally in KiCad baseline (voltage/dielectric unknown)"
+D1,1,1N4148,Diode_SMD:D_MiniMELF,Unconfirmed (Candidate: Vishay),Unconfirmed (Candidate: LL4148),,"1N4148 flyback diode (~150-200 mA IF(AV)): leaded axial on physical photo, MiniMELF (SOD-80) in KiCad baseline; K to PS+, A to PS-"
+M1,1,R260,R260_Motor_Breakout:Motor_R260_THT_Provisional,Unconfirmed (R260 cylindrical),Unconfirmed,,"R260 3-6 V DC brushed motor (~20 mm circular OD, ~37-38 mm total length user-estimated; 1.0 x 2.4 mm slots provisional)"
+J1,1,PS+,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,Generic,PinHeader 1x01 P2.54mm,,"Positive supply header pin (9.00 x 25.40 mm provisional off-grid pitch in KiCad baseline)"
+J2,1,PS-,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,Generic,PinHeader 1x01 P2.54mm,,"Negative supply header pin (9.00 x 25.40 mm provisional off-grid pitch in KiCad baseline)"
+J3,1,NC_SUPPORT_1,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,Generic,PinHeader 1x01 P2.54mm,,"Isolated mechanical support pin (No Connect)"
+J4,1,NC_SUPPORT_2,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,Generic,PinHeader 1x01 P2.54mm,,"Isolated mechanical support pin (No Connect)"

@@ -1,48 +1,69 @@
-# R260 Motor Breakout — Original Hardware & Upgrade Notes
+# R260 Motor Breakout — Original Baseline (`Rev A`, KiCad 10)
 
-KiCad 10 baseline recreation of an **already-existing `25 × 30 mm` R260 brushed DC motor breakout board**, plus its power/EMI and breadboard-grid upgrade in [`upgraded/`](../upgraded). The KiCad baseline files were redrawn on PC to approximate the existing original board, and [`upgraded/`](../upgraded) is an upgrade of that design. The cylindrical R260 motor mounts vertically on the back of the board with four bottom pins: the KiCad baseline uses a `9.00 × 25.40 mm` header spacing (off-grid; does not fit a `2.54 mm` solderless breadboard directly), while the upgraded revision updates the header grid to `10.16 × 25.40 mm` so the pins drop straight into a solderless breadboard.
+KiCad 10 baseline recreation (`Rev A`) of the **already-existing `25 × 30 mm` R260 brushed DC motor (`3–6 V DC`) breakout board**, maintained alongside the upgraded revision in [`../upgraded/`](../upgraded) with identical project settings, tightened DRC rules, BOM schema, and documentation structure. The cylindrical R260 motor mounts vertically on the back (`B.Cu`) with four bottom pins on a `9.00 × 25.40 mm` provisional off-grid pitch (the upgraded revision updates this to `10.16 × 25.40 mm` for direct breadboard fit).
 
 Original board design: EdgeFX. Redrawn and upgraded in KiCad by Venkata Manohar G. (90% work done by the user; 10% AI used for calculations, improvements, and suggestions).
 
 > **Status Overview**
-> - **Original Existing Board (`./`):** Already-existing physical PCB — **printed, tested, and working well** on real hardware (photos in [`photos/`](./photos), KiCad baseline renders in [`kicad_renders/`](./kicad_renders)).
-> - **Upgraded Revision ([`../upgraded/`](../upgraded)):** Upgraded directly from that KiCad design. Passes KiCad 10 ERC and DRC (with schematic parity); **not yet fabricated or hardware-tested**, and several mechanical dimensions remain provisional pending a `1:1` printout fit check.
+> - **Physical Original Board ([`photos/`](./photos)):** Already-existing physical PCB — **printed, tested, and working well** on real hardware (shows a leaded axial `1N4148` diode on `D1` and unpopulated `0.1µF` pads on `C1`).
+> - **KiCad 10 Baseline Recreation (`./`, `Rev A`):** Restored from repository history and aligned to the same `.kicad_pro` ruleset as [`../upgraded/`](../upgraded) (`0` ERC errors, `0` DRC errors, `0` warnings, schematic parity clean). **Reference baseline only — not an exact dimensional reproduction and not recommended for ordering** (uses off-grid `9.00 × 25.40 mm` headers, provisional dimensions, and a small-signal `1N4148`).
 
-## Original Existing Board vs. Upgraded Layout
+---
+
+## Original Board Photos & Baseline Renders
 
 | Original Board — Tested, Printed & Working (Front) | Original Board — Tested, Printed & Working (Motor Side) | Upgraded 2D Copper & Silkscreen |
 | :---: | :---: | :---: |
 | ![Original R260 motor breakout PCB front](./photos/lower.jpeg) | ![Original R260 motor breakout PCB with cylindrical R260 motor mounted on the rear](./photos/upper.jpeg) | ![Upgraded R260 motor breakout F.Cu and F.Silkscreen 2D layout render](../upgraded/R260_Motor_Breakout_F.Cu_combined_top_2d_view.png) |
 
-Directories:
-- [`photos/`](./photos) — Photos of the **original board (`lower.jpeg`, `upper.jpeg`), which is printed, tested, and working well** (shows a leaded axial `1N4148` diode on `D1` and unpopulated `0.1uF` pads on `C1`).
-- [`kicad_renders/`](./kicad_renders) — 2D/3D renders of the KiCad baseline recreation (models `D1` as `MiniMELF`, `C1` as unpopulated `0805`, and `J1`–`J4` on a `9.00 × 25.40 mm` grid).
-- [`../upgraded/`](../upgraded) — Upgraded KiCad 10 project built from that baseline ([schematic](../upgraded/R260_Motor_Breakout.kicad_sch), [schematic PDF](../upgraded/R260_Motor_Breakout_Schematic.pdf), [PCB](../upgraded/R260_Motor_Breakout.kicad_pcb), [project](../upgraded/R260_Motor_Breakout.kicad_pro)), custom libraries, 3D motor model, [`BOM.csv`](../upgraded/BOM.csv), [`gerbers/`](../upgraded/gerbers), and updated renders.
+| Baseline 2D Copper & Silkscreen (`F.Cu` + `F.SilkS`) | Baseline Front 3D View (`F.Cu`) | Baseline Rear 3D View (`B.Cu`) |
+| :---: | :---: | :---: |
+| ![Original baseline F.Cu and F.Silkscreen 2D view](./kicad_renders/R260_Motor_Breakout_F.Cu_combined_top_2d_view.png) | ![Original baseline front 3D view](./kicad_renders/R260_Motor_Breakout_F.Cu_top_3d_view.png) | ![Original baseline rear 3D view](./kicad_renders/R260_Motor_Breakout_F.Cu_bottom_3d_view.png) |
 
-## Design Upgrades Over the Original Board
+---
 
-Keeping the original `25 × 30 mm` outline, `8.0 mm` central cutout, and `6.0 mm` motor pads at `18.0 mm` pitch:
+## Key Differences vs. Upgraded Revision (`Rev C`)
 
-1. **Higher-rated flyback diode (`1N4148` → `VS-10WQ045FNHM3`):** Replaced the small-signal `1N4148` (a leaded axial `1N4148` on the physical board in [`photos/lower.jpeg`](./photos/lower.jpeg), modeled as `MiniMELF` at `about 150 mA` average rectified in the KiCad baseline recreation) with a Vishay `10 A / 45 V` DPAK Schottky rectifier (`Pins 1, 3` Anode → `PS-`; `Pins 2, 4` Cathode tab, marked `K` on silkscreen → `PS+`) so motor inductive spikes do not overstress the clamp diode.
-2. **Populated brush-noise capacitor (`C1`, `0.1 µF` `0805` X7R, `50 V`):** Added a KEMET `C0805C104K5RACTU` capacitor across `PS+` and `PS-` (unpopulated in both [`photos/lower.jpeg`](./photos/lower.jpeg) and the KiCad baseline recreation, which modeled `C1` pads as `0805`) to filter high-frequency commutator noise.
-3. **Breadboard-compatible header grid (`9.00 × 25.40 mm` → `10.16 × 25.40 mm`):** Re-spaced `J1`–`J4` horizontally from the off-grid `9.00 mm` baseline pitch to `10.16 mm` (`4 × 2.54 mm`) and shifted all four headers down `0.50 mm` in `Y` to clear the DPAK package while keeping the `25.40 mm` (`10 × 2.54 mm`) vertical pitch and keeping all courtyards inside the `25 × 30 mm` outline.
-4. **Thermal reliefs, silkscreen & copper cleanup:** Added `0.5 mm`-gap thermal reliefs on headers `J1`–`J4`, capacitor `C1`, and `D1` anode pads `1` and `3` for easier hand soldering while keeping solid copper pours on motor pads `M1` and `D1` cathode tab `4`, added `B.SilkS` polarity marks (`PS+`, `PS-`, `+`, `-`) and `F.SilkS` refdes, and removed `14` redundant tracks embedded inside the copper zones.
+Both revisions share the `25 × 30 mm` outline, `8.0 mm` central cutout, `6.0 mm` motor pads at `18.0 mm` pitch, and identical KiCad 10 `.kicad_pro` DRC/netclass rules (`Power_Motor`: `0.3 mm` clearance, `0.20 mm` min copper clearance, `0.15 mm` min silkscreen clearance, courtyard checks enabled):
+
+1. **Flyback diode (`D1`):** `original/` models `1N4148` (`MiniMELF` / `SOD-80` at `~150 mA` $I_{F(AV)}$; leaded axial on [`photos/lower.jpeg`](./photos/lower.jpeg)). [`upgraded/`](../upgraded) upgrades to Vishay `VS-10WQ045FNHM3` (`10 A, 45 V` DPAK Schottky).
+2. **Brush-noise capacitor (`C1`):** Unpopulated on the physical original board and labeled `100nF` (`0805` provisional) in the baseline recreation (`0.1µF` silkscreen). [`upgraded/`](../upgraded) populates KEMET `C0805C104K5RACTU` (`0.1 µF, 50 V, 0805` X7R).
+3. **Header grid (`J1`–`J4`):** Baseline uses `9.00 × 25.40 mm` (off-grid; `X = 8.00 / 17.00`, `Y = 2.30 / 27.70 mm`). [`upgraded/`](../upgraded) uses `10.16 × 25.40 mm` (`4 × 10` on `2.54 mm` breadboard grid).
+4. **Thermal reliefs, silkscreen & copper tracks:** Baseline keeps `14` `F.Cu` tracks inside solid-connected zones with front-side silkscreen only (`PS+`, `PS-`, `0.1uF`, `1N4148`, `SS`, `+`, `-`). [`upgraded/`](../upgraded) removes the redundant tracks, adds thermal reliefs, adds `F.SilkS` refdes, and adds `B.SilkS` polarity labels.
+
+---
+
+## Project Files
+
+| File / Folder | Description |
+| :--- | :--- |
+| [`R260_Motor_Breakout.kicad_pro`](./R260_Motor_Breakout.kicad_pro) | KiCad 10 project file & DRC/netclass rules (matches [`../upgraded/`](../upgraded) identically) |
+| [`R260_Motor_Breakout.kicad_sch`](./R260_Motor_Breakout.kicad_sch) | Schematic (`Rev A`; printable PDF in [`R260_Motor_Breakout_Schematic.pdf`](./R260_Motor_Breakout_Schematic.pdf)) |
+| [`R260_Motor_Breakout.kicad_pcb`](./R260_Motor_Breakout.kicad_pcb) | 2-layer PCB baseline layout (`25 × 30 mm`, `1.6 mm` FR-4, split `F.Cu` pours + `14` tracks) |
+| [`BOM.csv`](./BOM.csv) | Bill of Materials (same 8-column schema as [`../upgraded/BOM.csv`](../upgraded/BOM.csv)) |
+| [`gerbers/`](./gerbers) | Reference baseline Gerbers, drill files, drill maps, job file, and [`R260_Motor_Breakout_Gerbers.zip`](./gerbers/R260_Motor_Breakout_Gerbers.zip) *(reference only — see warnings below)* |
+| [`fp-lib-table`](./fp-lib-table) & [`R260_Motor_Breakout.pretty/`](./R260_Motor_Breakout.pretty) | Project footprint library table and provisional `Motor_R260_THT_Provisional` footprint |
+| [`photos/`](./photos) & [`kicad_renders/`](./kicad_renders) | Physical board photos (`lower.jpeg`, `upper.jpeg`) and baseline 2D/3D KiCad renders |
+
+---
 
 ## Bill of Materials
 
-Full BOM is in [`../upgraded/BOM.csv`](../upgraded/BOM.csv):
+See [`BOM.csv`](./BOM.csv) for full fields (matching [`../upgraded/BOM.csv`](../upgraded/BOM.csv) schema):
 
 | Ref | Qty | Value / Part | Package / Footprint | Notes |
 | --- | --- | --- | --- | --- |
-| `C1` | 1 | `0.1µF` (`C0805C104K5RACTU`) | `C_0805_2012Metric` | 50 V X7R decoupling cap across `PS+` / `PS-` |
-| `D1` | 1 | `VS-10WQ045FNHM3` | `DPAK_TO-252AA_Vishay_95519` | 10 A, 45 V Schottky flyback diode (`K` → `PS+`, `A` → `PS-`); DNP for H-bridge |
-| `M1` | 1 | `R260` | `Motor_R260_THT_Provisional` | 3–6 V DC brushed motor (~20 mm OD; `1.0 x 2.4 mm` slots provisional) |
-| `J1`–`J2` | 2 | `PS+`, `PS-` | `PinHeader_1x01_P2.54mm_Vertical` | Power supply pins (`10.16 x 25.40 mm` provisional grid) |
-| `J3`–`J4` | 2 | `NC_SUPPORT_1`, `NC_SUPPORT_2` | `PinHeader_1x01_P2.54mm_Vertical` | Electrically isolated mechanical support pins |
+| `C1` | 1 | `100nF` (`0.1uF` silk) | `Capacitor_SMD:C_0805_2012Metric` | Unpopulated on physical board; `0805` provisional in KiCad baseline |
+| `D1` | 1 | `1N4148` | `Diode_SMD:D_MiniMELF` | `~150–200 mA` $I_{F(AV)}$; leaded axial on photo, `MiniMELF` in KiCad baseline (`K` → `PS+`, `A` → `PS-`) |
+| `M1` | 1 | `R260` | `R260_Motor_Breakout:Motor_R260_THT_Provisional` | `3–6 V DC` brushed motor (`~20 mm` OD, `18.0 mm` pitch, `1.0 × 2.4 mm` slots provisional) |
+| `J1`–`J2` | 2 | `PS+`, `PS-` | `Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical` | Power supply pins (`9.00 × 25.40 mm` provisional off-grid pitch) |
+| `J3`–`J4` | 2 | `NC_SUPPORT_1`, `NC_SUPPORT_2` | `Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical` | Electrically isolated mechanical support pins |
 
-## Electrical Limits & Safety Notes
+---
 
-- **Do not reverse supply polarity or use an H-bridge (when `D1` is fitted):** `D1` sits directly across `PS+` and `PS-` as a flyback clamp, not reverse-battery protection. Reverse voltage or bipolar H-bridge switching will forward-bias `D1` and short the supply. For bidirectional H-bridge control, mark `D1` as DNP.
-- **Breadboard contact rating (`~2 A`):** Standard solderless breadboards are typically rated around `2 A`. Motor stall current is not yet measured; avoid pulling heavy continuous or stall current through breadboard contacts or microcontroller GPIO pins.
-- **Mechanical rotation hazard:** Keep fingers, hair, and loose clothing clear of the spinning motor shaft when powered.
-- **Provisional dimensions to verify before ordering:** The `~20 mm` circular motor OD, `~37–38 mm` overall length, `10.16 x 25.40 mm` header spacing, and `1.0 x 2.4 mm` motor tab slots should be confirmed against a `1:1` printout and physical hardware test.
+## Safety Limits & Baseline Notes
+
+- **Do not reverse supply polarity or use an H-bridge (when `D1` is fitted):** `D1` sits directly across `PS+` and `PS-` as a unidirectional flyback clamp. Reversing polarity or using a bidirectional H-bridge shorts the supply through `D1`.
+- **`1N4148` surge rating unverified:** Small-signal `1N4148` (`~150–200 mA` $I_{F(AV)}$) suitability for motor inductive spikes is unverified until stall current and inductance are measured.
+- **Off-grid headers & provisional dimensions:** The `9.00 × 25.40 mm` header pitch does not drop directly into a `2.54 mm` breadboard, and `1.0 × 2.4 mm` motor tab slots, `~20 mm` OD, and `C1`/`D1` pad dimensions are provisional. Prefer [`../upgraded/`](../upgraded) for new builds after a `1:1` paper fit check.
+- **Breadboard contact rating (`~2 A`) & spinning shaft hazard:** Avoid pulling stall current through breadboard rows or MCU GPIO pins, and keep clear of the rotating shaft.

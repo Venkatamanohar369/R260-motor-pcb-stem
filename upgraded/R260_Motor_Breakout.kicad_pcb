@@ -8,8 +8,12 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "R260_Motor_Breakout")
-		(date "2026-12-24")
+		(title "R260 Motor Breakout - Rev C Upgrade")
+		(date "2026-12-25")
+		(rev "C")
+		(comment 1 "25 x 30 mm 2-Layer STEM DC Motor Breakout (KiCad 10)")
+		(comment 2 "3-6 V DC | Fixed-polarity flyback diode (D1) & EMI cap (C1)")
+		(comment 3 "License: MIT | Open Hardware")
 	)
 	(layers
 		(0 "F.Cu" signal)

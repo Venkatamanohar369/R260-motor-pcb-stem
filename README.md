@@ -34,8 +34,8 @@
 Original board design: EdgeFX. Redrawn and upgraded in KiCad by Venkata Manohar G. (90% work done by the user; 10% AI used for calculations, improvements, and suggestions).
 
 > **Status:**
-> - **Original ([`original/`](./original)):** Already-existing physical PCB — **printed, tested, and working well** (photos in [`original/photos/`](./original/photos) show a leaded axial `1N4148` diode and unpopulated `C1` pads; KiCad baseline renders in [`original/kicad_renders/`](./original/kicad_renders) model `D1` as `MiniMELF` and use a `9.00 × 25.40 mm` header spacing).
-> - **Upgraded ([`upgraded/`](./upgraded)):** Built from that KiCad baseline design (`1N4148` → `VS-10WQ045FNHM3`, unpopulated `C1` → `0.1 µF` populated, `J1`–`J4` re-spaced from `9.00 × 25.40 mm` to `10.16 × 25.40 mm` and shifted down `0.50 mm`, `B.SilkS` polarity labels, `F.SilkS` refdes, thermal reliefs). Passes tightened KiCad 10 ERC and DRC (with schematic parity); **not yet fabricated or tested on hardware.**
+> - **Original ([`original/`](./original), `Rev A`):** Already-existing physical PCB — **printed, tested, and working well** (photos in [`original/photos/`](./original/photos) show a leaded axial `1N4148` diode and unpopulated `C1` pads). Now includes the restored KiCad 10 baseline project (`.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `BOM.csv`, schematic PDF, `gerbers/`, and renders) aligned to the same `.kicad_pro` ruleset as [`upgraded/`](./upgraded), modeling `D1` as `MiniMELF` and a `9.00 × 25.40 mm` header spacing.
+> - **Upgraded ([`upgraded/`](./upgraded), `Rev C`):** Built from that KiCad baseline design (`1N4148` → `VS-10WQ045FNHM3`, unpopulated `C1` → `0.1 µF` populated, `J1`–`J4` re-spaced from `9.00 × 25.40 mm` to `10.16 × 25.40 mm` and shifted down `0.50 mm`, `B.SilkS` polarity labels, `F.SilkS` refdes, thermal reliefs). Passes tightened KiCad 10 ERC and DRC (with schematic parity); **not yet fabricated or tested on hardware.**
 
 ## Original vs. Upgraded
 
@@ -68,8 +68,8 @@ Original board design: EdgeFX. Redrawn and upgraded in KiCad by Venkata Manohar 
 
 | Path | Contents |
 |---|---|
-| [`upgraded/`](./upgraded) | Main **KiCad 10** project ([`upgraded/README.md`](./upgraded/README.md), [`.kicad_pro`](./upgraded/R260_Motor_Breakout.kicad_pro), [schematic](./upgraded/R260_Motor_Breakout.kicad_sch), [schematic PDF](./upgraded/R260_Motor_Breakout_Schematic.pdf), [PCB](./upgraded/R260_Motor_Breakout.kicad_pcb)), libraries, [`BOM.csv`](./upgraded/BOM.csv), [`gerbers/`](./upgraded/gerbers) ([zip](./upgraded/gerbers/R260_Motor_Breakout_Gerbers.zip)), and renders. |
-| [`original/`](./original) | Original vs. upgraded engineering notes ([`original/README.md`](./original/README.md)), hardware photos ([`original/photos/`](./original/photos)), and KiCad baseline renders ([`original/kicad_renders/`](./original/kicad_renders)). |
+| [`upgraded/`](./upgraded) | Main **KiCad 10 (`Rev C`)** project ([`upgraded/README.md`](./upgraded/README.md), [`.kicad_pro`](./upgraded/R260_Motor_Breakout.kicad_pro), [schematic](./upgraded/R260_Motor_Breakout.kicad_sch), [schematic PDF](./upgraded/R260_Motor_Breakout_Schematic.pdf), [PCB](./upgraded/R260_Motor_Breakout.kicad_pcb)), libraries, [`BOM.csv`](./upgraded/BOM.csv), [`gerbers/`](./upgraded/gerbers) ([zip](./upgraded/gerbers/R260_Motor_Breakout_Gerbers.zip)), and renders. |
+| [`original/`](./original) | **KiCad 10 (`Rev A`)** baseline recreation ([`original/README.md`](./original/README.md), [`.kicad_pro`](./original/R260_Motor_Breakout.kicad_pro), [schematic](./original/R260_Motor_Breakout.kicad_sch), [schematic PDF](./original/R260_Motor_Breakout_Schematic.pdf), [PCB](./original/R260_Motor_Breakout.kicad_pcb)), footprint library, [`BOM.csv`](./original/BOM.csv), reference [`gerbers/`](./original/gerbers) ([zip](./original/gerbers/R260_Motor_Breakout_Gerbers.zip)), hardware photos ([`original/photos/`](./original/photos)), and renders ([`original/kicad_renders/`](./original/kicad_renders)). |
 | [`CONNECTIONS.md`](./CONNECTIONS.md) | Pin-to-pin net table, coordinates, and assembly notes for [`upgraded/`](./upgraded). |
 
 ## Related Board

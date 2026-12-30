@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-26T18:43:31+05:30"
+    "CreationDate": "2026-12-30T11:05:23+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "R260_Motor_Breakout",
       "GUID": "52323630-5f4d-46f7-946f-725f42726561",
-      "Revision": "rev?"
+      "Revision": "C"
     },
     "Size": {
       "X": 25.1,

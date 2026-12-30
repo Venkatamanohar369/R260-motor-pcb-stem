@@ -5,7 +5,7 @@ Main **KiCad 10** project for the upgraded `25 × 30 mm`, 2-layer **R260 brushed
 Original board design: EdgeFX. Redrawn and upgraded in KiCad by Venkata Manohar G. (90% work done by the user; 10% AI used for calculations, improvements, and suggestions).
 
 > **Status Overview**
-> - **KiCad 10 ERC & DRC:** Passes `0` errors, `0` warnings (with schematic parity, tightened `0.20 mm` copper / `0.15 mm` silkscreen clearance rules, and courtyard checks enabled in [`.kicad_pro`](./R260_Motor_Breakout.kicad_pro)).
+> - **KiCad 10 ERC & DRC:** Passes `0` errors, `0` warnings (with schematic parity, tightened `0.20 mm` copper / `0.15 mm` silkscreen clearance rules, and courtyard checks enabled in [`.kicad_pro`](./R260_Motor_Breakout.kicad_pro) — shared identically with [`../original/`](../original)).
 > - **Hardware Status:** **Not yet fabricated or tested on physical hardware** — mechanical fit and motor stall current remain unverified pending a `1:1` printout and hardware test.
 
 ---
